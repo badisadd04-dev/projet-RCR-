@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090812" />
+  <title>NOVA — Ontologie & raisonnement</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">PROJET DE REPRÉSENTATION DES CONNAISSANCES <span>•</span> NOVA E-COMMERCE</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="NOVA, accueil"><span class="brand-mark">N</span>NOVA<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Boutique</a>
+      <a href="#arbre">Concepts</a>
+      <a href="#axiomes">Axiomes DL</a>
+      <a href="#requete">Requêtes</a>
+    </nav>
+    <a class="primary-button ontology-shop-link" href="index.html">Retour à la boutique <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="ontology-page">
+    <section class="ontology-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> MODULE : REPRÉSENTATION DES CONNAISSANCES</p>
+      <h1>Ontologie <span>&</span> raisonnement</h1>
+      <p>Explorez le vocabulaire OWL de NOVA, les axiomes DL et les inférences justifiées calculées dans votre navigateur.</p>
+      <div class="ontology-stats" id="ontologyStats"></div>
+    </section>
+
+    <section class="ontology-section consistency-section">
+      <div>
+        <p class="eyebrow">TEST DE COHÉRENCE</p>
+        <h2 id="consistencyTitle">Vérification de l’ABox</h2>
+        <p class="ontology-muted">Le scénario de démonstration charge un individu à la fois Smartphone et Console, deux classes disjointes.</p>
+      </div>
+      <div class="consistency-actions">
+        <button class="primary-button" id="checkConsistencyButton" type="button">Tester la cohérence <span aria-hidden="true">→</span></button>
+        <button class="secondary-button" id="resetConsistencyButton" type="button">Revenir à l’ontologie NOVA</button>
+      </div>
+      <div class="consistency-result" id="consistencyResult" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="ontology-section" id="arbre">
+      <div class="section-heading">
+        <div><p class="eyebrow">TBOX</p><h2>Arbre des concepts</h2></div>
+        <span class="ontology-muted">Cliquez un concept pour le sélectionner dans l’outil de requête.</span>
+      </div>
+      <div class="concept-tree" id="conceptTree"></div>
+    </section>
+
+    <section class="ontology-section" id="axiomes">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÉQUIVALENCE DL / OWL</p><h2>Axiomes de l’ontologie</h2></div>
+        <a class="text-link" href="ontologie/axiomes-DL.md">Notation et expressivité <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="axiom-list" id="axiomList"></div>
+    </section>
+
+    <section class="ontology-section" id="requete">
+      <div class="section-heading">
+        <div><p class="eyebrow">INTERROGER LES INSTANCES</p><h2>Outil de requêtes DL</h2></div>
+        <a class="text-link" href="ontologie/requetes.md">Exemples SPARQL <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="query-panel">
+        <label for="conceptQuery">Concept(s) à rechercher — plusieurs choix forment une conjonction :</label>
+        <select id="conceptQuery" multiple size="8" aria-describedby="queryHint"></select>
+        <div class="query-actions"><span id="queryHint">Maintenez Ctrl (Windows) ou Cmd (Mac) pour sélectionner plusieurs concepts.</span><button class="primary-button" id="runQueryButton" type="button">Afficher les instances <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="query-results" id="queryResults" aria-live="polite"></div>
+    </section>
+
+    <section class="ontology-section inferred-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">JUSTIFICATIONS</p><h2>Inférences du graphe</h2></div>
+        <span class="ontology-muted" id="inferenceCount"></span>
+      </div>
+      <details class="inference-details">
+        <summary>Afficher les concepts définis inférés pour les individus</summary>
+        <div class="inference-table-wrap"><table class="inference-table"><thead><tr><th>Individu</th><th>Concept inféré</th><th>Justification</th></tr></thead><tbody id="inferenceRows"></tbody></table></div>
+      </details>
+    </section>
+
+    <section class="ontology-note">
+      <strong>Portée du démonstrateur.</strong> Le raisonneur JavaScript explique les inférences du sous-ensemble décrit dans
+      <code>ontology.json</code>. Pour une validation OWL 2 DL complète, ouvrez <code>ontologie/nova.ttl</code> dans Protégé et lancez HermiT.
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">N</span>NOVA<span class="brand-dot">.</span></a>
+    <p>Ontologie e-commerce · Démonstrateur pédagogique</p>
+    <a href="ontologie/nova.ttl">Télécharger nova.ttl</a>
+  </footer>
+  <div class="toast" id="ontologyToast" role="status" aria-live="polite"></div>
+  <script src="js/inference.js"></script>
+  <script src="js/ontology-ui.js"></script>
+</body>
+</html>

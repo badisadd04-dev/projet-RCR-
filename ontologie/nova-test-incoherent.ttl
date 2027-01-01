@@ -1,0 +1,1832 @@
+@prefix : <https://nova.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:NOVA a owl:Ontology ; rdfs:label "NOVA - Ontologie e-commerce"@fr .
+
+# Classes
+:Produit a owl:Class ; rdfs:label "Produit"@fr ; rdfs:subClassOf owl:Thing .
+:Categorie a owl:Class ; rdfs:label "Catégorie"@fr ; rdfs:subClassOf owl:Thing .
+:CategoriePrincipale a owl:Class ; rdfs:label "Catégorie principale"@fr ; rdfs:subClassOf :Categorie .
+:SousCategorie a owl:Class ; rdfs:label "Sous-catégorie"@fr ; rdfs:subClassOf :Categorie .
+:Marque a owl:Class ; rdfs:label "Marque"@fr ; rdfs:subClassOf owl:Thing .
+:Client a owl:Class ; rdfs:label "Client"@fr ; rdfs:subClassOf owl:Thing .
+:ClientStandard a owl:Class ; rdfs:label "Client standard"@fr ; rdfs:subClassOf :Client .
+:ClientEtudiant a owl:Class ; rdfs:label "Client étudiant"@fr ; rdfs:subClassOf :Client .
+:ClientPremium a owl:Class ; rdfs:label "Client premium"@fr ; rdfs:subClassOf :Client .
+:Promotion a owl:Class ; rdfs:label "Promotion"@fr ; rdfs:subClassOf owl:Thing .
+:ReductionPourcentage a owl:Class ; rdfs:label "Réduction en pourcentage"@fr ; rdfs:subClassOf :Promotion .
+:VenteFlash a owl:Class ; rdfs:label "Vente flash"@fr ; rdfs:subClassOf :ReductionPourcentage .
+:Pack a owl:Class ; rdfs:label "Pack"@fr ; rdfs:subClassOf :Promotion .
+:ReductionCategorie a owl:Class ; rdfs:label "Réduction catégorie"@fr ; rdfs:subClassOf :ReductionPourcentage .
+:ReductionMarque a owl:Class ; rdfs:label "Réduction marque"@fr ; rdfs:subClassOf :ReductionPourcentage .
+:ReductionClient a owl:Class ; rdfs:label "Réduction client"@fr ; rdfs:subClassOf :Promotion .
+:CodePromo a owl:Class ; rdfs:label "Code promo"@fr ; rdfs:subClassOf :Promotion .
+:LivraisonOfferte a owl:Class ; rdfs:label "Livraison offerte"@fr ; rdfs:subClassOf :Promotion .
+:Informatique a owl:Class ; rdfs:label "Informatique"@fr ; rdfs:subClassOf :Produit .
+:PCPortable a owl:Class ; rdfs:label "PC portable"@fr ; rdfs:subClassOf :Informatique .
+:PCDeBureau a owl:Class ; rdfs:label "PC de bureau"@fr ; rdfs:subClassOf :Informatique .
+:Mobile a owl:Class ; rdfs:label "Mobile"@fr ; rdfs:subClassOf :Produit .
+:Smartphone a owl:Class ; rdfs:label "Smartphone"@fr ; rdfs:subClassOf :Mobile .
+:Tablette a owl:Class ; rdfs:label "Tablette"@fr ; rdfs:subClassOf :Mobile .
+:Audio a owl:Class ; rdfs:label "Audio"@fr ; rdfs:subClassOf :Produit .
+:Ecouteur a owl:Class ; rdfs:label "Écouteur"@fr ; rdfs:subClassOf :Audio .
+:Gaming a owl:Class ; rdfs:label "Gaming"@fr ; rdfs:subClassOf :Produit .
+:Console a owl:Class ; rdfs:label "Console"@fr ; rdfs:subClassOf :Gaming .
+:TVImage a owl:Class ; rdfs:label "TV et image"@fr ; rdfs:subClassOf :Produit .
+:Televiseur a owl:Class ; rdfs:label "Téléviseur"@fr ; rdfs:subClassOf :TVImage .
+:ProduitEnPromotion a owl:Class ; rdfs:label "Produit en promotion"@fr ; rdfs:subClassOf :Produit .
+:ProduitApple a owl:Class ; rdfs:label "Produit Apple"@fr ; rdfs:subClassOf :Produit .
+:ProduitAbordable a owl:Class ; rdfs:label "Produit abordable"@fr ; rdfs:subClassOf :Produit .
+:ProduitStockFaible a owl:Class ; rdfs:label "Produit à stock faible"@fr ; rdfs:subClassOf :Produit .
+:ProduitTresNote a owl:Class ; rdfs:label "Produit très bien noté"@fr ; rdfs:subClassOf :Produit .
+:ProduitAudioEnPromotion a owl:Class ; rdfs:label "Produit audio en promotion"@fr ; rdfs:subClassOf :Audio, :ProduitEnPromotion .
+:ClientAcheteurApple a owl:Class ; rdfs:label "Client acheteur Apple"@fr ; rdfs:subClassOf :Client .
+:OffreEtudiante a owl:Class ; rdfs:label "Offre étudiante"@fr ; rdfs:subClassOf :Promotion .
+
+# Disjonctions
+:Informatique owl:disjointWith :Mobile .
+:Informatique owl:disjointWith :Audio .
+:Informatique owl:disjointWith :Gaming .
+:Informatique owl:disjointWith :TVImage .
+:Mobile owl:disjointWith :Audio .
+:Mobile owl:disjointWith :Gaming .
+:Mobile owl:disjointWith :TVImage .
+:Audio owl:disjointWith :Gaming .
+:Audio owl:disjointWith :TVImage .
+:Gaming owl:disjointWith :TVImage .
+:ClientStandard owl:disjointWith :ClientEtudiant .
+:ClientStandard owl:disjointWith :ClientPremium .
+:ClientEtudiant owl:disjointWith :ClientPremium .
+:Smartphone owl:disjointWith :Console .
+
+# Rôles objets
+:aMarque a owl:ObjectProperty ; rdfs:domain :Produit ; rdfs:range :Marque ; a owl:FunctionalProperty .
+:appartientASousCategorie a owl:ObjectProperty ; rdfs:domain :Produit ; rdfs:range :SousCategorie ; a owl:FunctionalProperty .
+:sousCategorieDe a owl:ObjectProperty ; rdfs:domain :SousCategorie ; rdfs:range :CategoriePrincipale ; a owl:TransitiveProperty .
+:beneficieDe a owl:ObjectProperty ; rdfs:domain :Produit ; rdfs:range :Promotion ; owl:inverseOf :beneficieAu .
+:beneficieAu a owl:ObjectProperty ; rdfs:domain :Promotion ; rdfs:range :Produit ; owl:inverseOf :beneficieDe .
+:cible a owl:ObjectProperty ; rdfs:domain :Promotion ; rdfs:range owl:Thing .
+:cibleProduit a owl:ObjectProperty ; rdfs:domain :Promotion ; rdfs:range :Produit ; rdfs:subPropertyOf :cible .
+:cibleCategorie a owl:ObjectProperty ; rdfs:domain :Promotion ; rdfs:range :Categorie ; rdfs:subPropertyOf :cible .
+:cibleMarque a owl:ObjectProperty ; rdfs:domain :Promotion ; rdfs:range :Marque ; rdfs:subPropertyOf :cible .
+:cibleClient a owl:ObjectProperty ; rdfs:domain :Promotion ; rdfs:range :Client ; rdfs:subPropertyOf :cible .
+:achete a owl:ObjectProperty ; rdfs:domain :Client ; rdfs:range :Produit ; owl:inverseOf :achetePar .
+:achetePar a owl:ObjectProperty ; rdfs:domain :Produit ; rdfs:range :Client ; owl:inverseOf :achete .
+
+# Chaînes de propriétés : bénéfices inférés à partir des cibles
+:beneficieDe owl:propertyChainAxiom (:appartientASousCategorie :sousCategorieDe [ owl:inverseOf :cibleCategorie ]) .
+:beneficieDe owl:propertyChainAxiom (:appartientASousCategorie [ owl:inverseOf :cibleCategorie ]) .
+:beneficieDe owl:propertyChainAxiom (:aMarque [ owl:inverseOf :cibleMarque ]) .
+
+# Propriétés de données
+:aPrix a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:decimal ; a owl:FunctionalProperty .
+:aStock a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:integer ; a owl:FunctionalProperty .
+:aNote a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:decimal ; a owl:FunctionalProperty .
+:nom a owl:DatatypeProperty ; rdfs:domain owl:Thing ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:paysOrigine a owl:DatatypeProperty ; rdfs:domain :Marque ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:aDateDebut a owl:DatatypeProperty ; rdfs:domain :Promotion ; rdfs:range xsd:dateTime ; a owl:FunctionalProperty .
+:aDateFin a owl:DatatypeProperty ; rdfs:domain :Promotion ; rdfs:range xsd:dateTime ; a owl:FunctionalProperty .
+:aPourcentage a owl:DatatypeProperty ; rdfs:domain :Promotion ; rdfs:range xsd:decimal ; a owl:FunctionalProperty .
+:aCode a owl:DatatypeProperty ; rdfs:domain :CodePromo ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:aValeurPromotion a owl:DatatypeProperty ; rdfs:domain :Promotion ; rdfs:range xsd:decimal ; a owl:FunctionalProperty .
+:caracteristique_RAM a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Stockage a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique__cran a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Syst_me a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Processeur a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Format a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_R_seau a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Connectivit_ a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Type a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_R_ductionDeBruit a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Autonomie a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Connexion a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_R_solution a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_Technologie a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+:caracteristique_SmartTV a owl:DatatypeProperty ; rdfs:domain :Produit ; rdfs:range xsd:string ; a owl:FunctionalProperty .
+
+# Restrictions cardinalitaires sur Produit
+:Produit rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :aMarque ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Marque ] .
+:Produit rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :appartientASousCategorie ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :SousCategorie ] .
+:Produit rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :aPrix ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+:Produit rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :aStock ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+:Produit rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :aNote ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+# Concepts définis
+:ProduitEnPromotion owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Produit [ a owl:Restriction ; owl:onProperty :beneficieDe ; owl:someValuesFrom :Promotion ] ) ] .
+:ProduitApple owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Produit [ a owl:Restriction ; owl:onProperty :aMarque ; owl:hasValue :brand-apple ] ) ] .
+:ProduitAbordable owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Produit [ a owl:Restriction ; owl:onProperty :aPrix ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:maxInclusive "20000"^^xsd:decimal ] ) ] ] ) ] .
+:ProduitStockFaible owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Produit [ a owl:Restriction ; owl:onProperty :aStock ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:maxInclusive "3"^^xsd:integer ] ) ] ] ) ] .
+:ProduitTresNote owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Produit [ a owl:Restriction ; owl:onProperty :aNote ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minInclusive "4.8"^^xsd:decimal ] ) ] ] ) ] .
+:ProduitAudioEnPromotion owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Audio :ProduitEnPromotion ) ] .
+:ClientAcheteurApple owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Client [ a owl:Restriction ; owl:onProperty :achete ; owl:someValuesFrom :ProduitApple ] ) ] .
+:OffreEtudiante owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Promotion [ a owl:Restriction ; owl:onProperty :cible ; owl:someValuesFrom :ClientEtudiant ] ) ] .
+
+# ABox : individus et types
+:brand-apple a owl:NamedIndividual ; rdfs:label "Apple"@fr .
+:brand-lenovo a owl:NamedIndividual ; rdfs:label "Lenovo"@fr .
+:brand-hp a owl:NamedIndividual ; rdfs:label "HP"@fr .
+:brand-asus a owl:NamedIndividual ; rdfs:label "Asus"@fr .
+:brand-samsung a owl:NamedIndividual ; rdfs:label "Samsung"@fr .
+:brand-xiaomi a owl:NamedIndividual ; rdfs:label "Xiaomi"@fr .
+:brand-sony a owl:NamedIndividual ; rdfs:label "Sony"@fr .
+:brand-microsoft a owl:NamedIndividual ; rdfs:label "Microsoft"@fr .
+:brand-nintendo a owl:NamedIndividual ; rdfs:label "Nintendo"@fr .
+:brand-lg a owl:NamedIndividual ; rdfs:label "LG"@fr .
+:cat-informatique a owl:NamedIndividual ; rdfs:label "Informatique"@fr .
+:cat-mobiles a owl:NamedIndividual ; rdfs:label "Mobiles"@fr .
+:cat-audio a owl:NamedIndividual ; rdfs:label "Audio"@fr .
+:cat-gaming a owl:NamedIndividual ; rdfs:label "Gaming"@fr .
+:cat-tv-image a owl:NamedIndividual ; rdfs:label "TV & image"@fr .
+:sub-smartphones a owl:NamedIndividual ; rdfs:label "Smartphones"@fr .
+:sub-tablettes a owl:NamedIndividual ; rdfs:label "Tablettes"@fr .
+:sub-pc-portables a owl:NamedIndividual ; rdfs:label "PC portables"@fr .
+:sub-pc-de-bureau a owl:NamedIndividual ; rdfs:label "PC de bureau"@fr .
+:sub-televiseurs a owl:NamedIndividual ; rdfs:label "Téléviseurs"@fr .
+:sub-consoles a owl:NamedIndividual ; rdfs:label "Consoles"@fr .
+:sub-ecouteurs a owl:NamedIndividual ; rdfs:label "Écouteurs"@fr .
+:brand-apple-macbook-air-13-inch-m1-2020-1 a owl:NamedIndividual ; rdfs:label "Apple MacBook Air 13-inch M1 (2020)"@fr .
+:brand-apple-macbook-air-13-inch-m2-2022-2 a owl:NamedIndividual ; rdfs:label "Apple MacBook Air 13-inch M2 (2022)"@fr .
+:brand-apple-macbook-air-15-inch-m2-2023-3 a owl:NamedIndividual ; rdfs:label "Apple MacBook Air 15-inch M2 (2023)"@fr .
+:brand-apple-macbook-air-13-inch-m3-2024-4 a owl:NamedIndividual ; rdfs:label "Apple MacBook Air 13-inch M3 (2024)"@fr .
+:brand-apple-macbook-air-15-inch-m3-2024-5 a owl:NamedIndividual ; rdfs:label "Apple MacBook Air 15-inch M3 (2024)"@fr .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkPad X1 Carbon Gen 11"@fr .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkPad X1 Carbon Gen 12"@fr .
+:brand-lenovo-thinkpad-t14-gen-4-3 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkPad T14 Gen 4"@fr .
+:brand-lenovo-thinkpad-t14-gen-5-4 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkPad T14 Gen 5"@fr .
+:brand-lenovo-ideapad-slim-5-14imh9-5 a owl:NamedIndividual ; rdfs:label "Lenovo IdeaPad Slim 5 14IMH9"@fr .
+:brand-hp-elitebook-840-g10-1 a owl:NamedIndividual ; rdfs:label "HP EliteBook 840 G10"@fr .
+:brand-hp-elitebook-840-g11-2 a owl:NamedIndividual ; rdfs:label "HP EliteBook 840 G11"@fr .
+:brand-hp-probook-440-g10-3 a owl:NamedIndividual ; rdfs:label "HP ProBook 440 G10"@fr .
+:brand-hp-probook-440-g11-4 a owl:NamedIndividual ; rdfs:label "HP ProBook 440 G11"@fr .
+:brand-hp-pavilion-plus-14-ey-5 a owl:NamedIndividual ; rdfs:label "HP Pavilion Plus 14-ey"@fr .
+:brand-hp-prodesk-400-g9-sff-1 a owl:NamedIndividual ; rdfs:label "HP ProDesk 400 G9 SFF"@fr .
+:brand-hp-prodesk-600-g6-sff-2 a owl:NamedIndividual ; rdfs:label "HP ProDesk 600 G6 SFF"@fr .
+:brand-hp-elitedesk-800-g9-sff-3 a owl:NamedIndividual ; rdfs:label "HP EliteDesk 800 G9 SFF"@fr .
+:brand-hp-elitedesk-800-g10-tower-4 a owl:NamedIndividual ; rdfs:label "HP EliteDesk 800 G10 Tower"@fr .
+:brand-hp-omen-40l-gt21-5 a owl:NamedIndividual ; rdfs:label "HP OMEN 40L GT21"@fr .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkCentre M70s Gen 4"@fr .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkCentre M80s Gen 4"@fr .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkCentre M90s Gen 4"@fr .
+:brand-lenovo-thinkstation-p3-tower-4 a owl:NamedIndividual ; rdfs:label "Lenovo ThinkStation P3 Tower"@fr .
+:brand-lenovo-legion-tower-5-gen-8-5 a owl:NamedIndividual ; rdfs:label "Lenovo Legion Tower 5 Gen 8"@fr .
+:brand-asus-expertcenter-d7-sff-d700-1 a owl:NamedIndividual ; rdfs:label "Asus ExpertCenter D7 SFF D700"@fr .
+:brand-asus-expertcenter-d5-sff-d500-2 a owl:NamedIndividual ; rdfs:label "Asus ExpertCenter D5 SFF D500"@fr .
+:brand-asus-expertcenter-pn64-mini-pc-3 a owl:NamedIndividual ; rdfs:label "Asus ExpertCenter PN64 Mini PC"@fr .
+:brand-asus-rog-g22ch-4 a owl:NamedIndividual ; rdfs:label "Asus ROG G22CH"@fr .
+:brand-asus-rog-strix-g16ch-5 a owl:NamedIndividual ; rdfs:label "Asus ROG Strix G16CH"@fr .
+:brand-apple-iphone-13-1 a owl:NamedIndividual ; rdfs:label "Apple iPhone 13"@fr .
+:brand-apple-iphone-14-2 a owl:NamedIndividual ; rdfs:label "Apple iPhone 14"@fr .
+:brand-apple-iphone-15-3 a owl:NamedIndividual ; rdfs:label "Apple iPhone 15"@fr .
+:brand-apple-iphone-15-plus-4 a owl:NamedIndividual ; rdfs:label "Apple iPhone 15 Plus"@fr .
+:brand-apple-iphone-16-5 a owl:NamedIndividual ; rdfs:label "Apple iPhone 16"@fr .
+:brand-samsung-galaxy-s23-1 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy S23"@fr .
+:brand-samsung-galaxy-s23-ultra-2 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy S23 Ultra"@fr .
+:brand-samsung-galaxy-s24-3 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy S24"@fr .
+:brand-samsung-galaxy-s24-4 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy S24+"@fr .
+:brand-samsung-galaxy-s24-ultra-5 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy S24 Ultra"@fr .
+:brand-xiaomi-xiaomi-13t-1 a owl:NamedIndividual ; rdfs:label "Xiaomi Xiaomi 13T"@fr .
+:brand-xiaomi-xiaomi-13t-pro-2 a owl:NamedIndividual ; rdfs:label "Xiaomi Xiaomi 13T Pro"@fr .
+:brand-xiaomi-xiaomi-14-3 a owl:NamedIndividual ; rdfs:label "Xiaomi Xiaomi 14"@fr .
+:brand-xiaomi-xiaomi-14-ultra-4 a owl:NamedIndividual ; rdfs:label "Xiaomi Xiaomi 14 Ultra"@fr .
+:brand-xiaomi-redmi-note-13-pro-5g-5 a owl:NamedIndividual ; rdfs:label "Xiaomi Redmi Note 13 Pro 5G"@fr .
+:brand-apple-ipad-10th-generation-1 a owl:NamedIndividual ; rdfs:label "Apple iPad (10th generation)"@fr .
+:brand-apple-ipad-mini-6th-generation-2 a owl:NamedIndividual ; rdfs:label "Apple iPad mini (6th generation)"@fr .
+:brand-apple-ipad-air-11-inch-m2-3 a owl:NamedIndividual ; rdfs:label "Apple iPad Air 11-inch M2"@fr .
+:brand-apple-ipad-air-13-inch-m2-4 a owl:NamedIndividual ; rdfs:label "Apple iPad Air 13-inch M2"@fr .
+:brand-apple-ipad-pro-11-inch-m4-5 a owl:NamedIndividual ; rdfs:label "Apple iPad Pro 11-inch M4"@fr .
+:brand-samsung-galaxy-tab-s9-1 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Tab S9"@fr .
+:brand-samsung-galaxy-tab-s9-2 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Tab S9+"@fr .
+:brand-samsung-galaxy-tab-s9-ultra-3 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Tab S9 Ultra"@fr .
+:brand-samsung-galaxy-tab-s9-fe-4 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Tab S9 FE"@fr .
+:brand-samsung-galaxy-tab-s10-5 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Tab S10+"@fr .
+:brand-lenovo-tab-p12-1 a owl:NamedIndividual ; rdfs:label "Lenovo Tab P12"@fr .
+:brand-lenovo-tab-m11-2 a owl:NamedIndividual ; rdfs:label "Lenovo Tab M11"@fr .
+:brand-lenovo-tab-plus-3 a owl:NamedIndividual ; rdfs:label "Lenovo Tab Plus"@fr .
+:brand-lenovo-legion-tab-y700-2023-4 a owl:NamedIndividual ; rdfs:label "Lenovo Legion Tab (Y700 2023)"@fr .
+:brand-lenovo-tab-p11-pro-gen-2-5 a owl:NamedIndividual ; rdfs:label "Lenovo Tab P11 Pro Gen 2"@fr .
+:brand-apple-airpods-3rd-generation-1 a owl:NamedIndividual ; rdfs:label "Apple AirPods (3rd generation)"@fr .
+:brand-apple-airpods-4th-generation-2 a owl:NamedIndividual ; rdfs:label "Apple AirPods (4th generation)"@fr .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 a owl:NamedIndividual ; rdfs:label "Apple AirPods 4 with Active Noise Cancellation"@fr .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 a owl:NamedIndividual ; rdfs:label "Apple AirPods Pro (2nd generation) USB-C"@fr .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 a owl:NamedIndividual ; rdfs:label "Apple AirPods Pro (2nd generation) Lightning"@fr .
+:brand-samsung-galaxy-buds2-pro-1 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Buds2 Pro"@fr .
+:brand-samsung-galaxy-buds-fe-2 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Buds FE"@fr .
+:brand-samsung-galaxy-buds3-3 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Buds3"@fr .
+:brand-samsung-galaxy-buds3-pro-4 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Buds3 Pro"@fr .
+:brand-samsung-galaxy-buds-live-5 a owl:NamedIndividual ; rdfs:label "Samsung Galaxy Buds Live"@fr .
+:brand-sony-wf-1000xm5-1 a owl:NamedIndividual ; rdfs:label "Sony WF-1000XM5"@fr .
+:brand-sony-wf-1000xm4-2 a owl:NamedIndividual ; rdfs:label "Sony WF-1000XM4"@fr .
+:brand-sony-wf-c700n-3 a owl:NamedIndividual ; rdfs:label "Sony WF-C700N"@fr .
+:brand-sony-wf-c510-4 a owl:NamedIndividual ; rdfs:label "Sony WF-C510"@fr .
+:brand-sony-linkbuds-s-5 a owl:NamedIndividual ; rdfs:label "Sony LinkBuds S"@fr .
+:brand-sony-playstation-5-disc-edition-1 a owl:NamedIndividual ; rdfs:label "Sony PlayStation 5 Disc Edition"@fr .
+:brand-sony-playstation-5-digital-edition-2 a owl:NamedIndividual ; rdfs:label "Sony PlayStation 5 Digital Edition"@fr .
+:brand-sony-playstation-5-pro-3 a owl:NamedIndividual ; rdfs:label "Sony PlayStation 5 Pro"@fr .
+:brand-sony-playstation-4-slim-1tb-4 a owl:NamedIndividual ; rdfs:label "Sony PlayStation 4 Slim 1TB"@fr .
+:brand-sony-playstation-4-pro-1tb-5 a owl:NamedIndividual ; rdfs:label "Sony PlayStation 4 Pro 1TB"@fr .
+:brand-microsoft-xbox-series-x-1tb-1 a owl:NamedIndividual ; rdfs:label "Microsoft Xbox Series X 1TB"@fr .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 a owl:NamedIndividual ; rdfs:label "Microsoft Xbox Series X 2TB Galaxy Black Special Edition"@fr .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 a owl:NamedIndividual ; rdfs:label "Microsoft Xbox Series S 1TB Carbon Black"@fr .
+:brand-microsoft-xbox-one-x-1tb-4 a owl:NamedIndividual ; rdfs:label "Microsoft Xbox One X 1TB"@fr .
+:brand-microsoft-xbox-one-s-1tb-5 a owl:NamedIndividual ; rdfs:label "Microsoft Xbox One S 1TB"@fr .
+:brand-nintendo-nintendo-switch-oled-model-1 a owl:NamedIndividual ; rdfs:label "Nintendo Nintendo Switch OLED Model"@fr .
+:brand-nintendo-nintendo-switch-lite-2 a owl:NamedIndividual ; rdfs:label "Nintendo Nintendo Switch Lite"@fr .
+:brand-nintendo-nintendo-switch-2019-3 a owl:NamedIndividual ; rdfs:label "Nintendo Nintendo Switch (2019)"@fr .
+:brand-nintendo-nintendo-switch-2-4 a owl:NamedIndividual ; rdfs:label "Nintendo Nintendo Switch 2"@fr .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 a owl:NamedIndividual ; rdfs:label "Nintendo Nintendo Switch Lite Hyrule Edition"@fr .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 a owl:NamedIndividual ; rdfs:label "Samsung S90C 55-inch OLED 4K Smart TV"@fr .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 a owl:NamedIndividual ; rdfs:label "Samsung S95C 65-inch OLED 4K Smart TV"@fr .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 a owl:NamedIndividual ; rdfs:label "Samsung S90D 55-inch OLED 4K Smart TV"@fr .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 a owl:NamedIndividual ; rdfs:label "Samsung QN90C 65-inch Neo QLED 4K Smart TV"@fr .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 a owl:NamedIndividual ; rdfs:label "Samsung QN85D 55-inch Neo QLED 4K Smart TV"@fr .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 a owl:NamedIndividual ; rdfs:label "LG OLED C3 55-inch 4K Smart TV"@fr .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 a owl:NamedIndividual ; rdfs:label "LG OLED C4 65-inch 4K Smart TV"@fr .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 a owl:NamedIndividual ; rdfs:label "LG OLED G3 55-inch 4K Smart TV"@fr .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 a owl:NamedIndividual ; rdfs:label "LG OLED G4 65-inch 4K Smart TV"@fr .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 a owl:NamedIndividual ; rdfs:label "LG QNED85 55-inch 4K Smart TV"@fr .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 a owl:NamedIndividual ; rdfs:label "Sony BRAVIA XR A80L 55-inch OLED 4K TV"@fr .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 a owl:NamedIndividual ; rdfs:label "Sony BRAVIA XR A95L 65-inch QD-OLED 4K TV"@fr .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 a owl:NamedIndividual ; rdfs:label "Sony BRAVIA 8 55-inch OLED 4K TV"@fr .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 a owl:NamedIndividual ; rdfs:label "Sony BRAVIA 7 65-inch Mini LED 4K TV"@fr .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 a owl:NamedIndividual ; rdfs:label "Sony X90L 65-inch Full Array LED 4K TV"@fr .
+:customer-001 a owl:NamedIndividual ; rdfs:label "Nadia Benali"@fr .
+:customer-002 a owl:NamedIndividual ; rdfs:label "Yacine Haddad"@fr .
+:customer-003 a owl:NamedIndividual ; rdfs:label "Lina Mansouri"@fr .
+:customer-004 a owl:NamedIndividual ; rdfs:label "Sofiane Kaci"@fr .
+:customer-005 a owl:NamedIndividual ; rdfs:label "Meriem Boudiaf"@fr .
+:customer-006 a owl:NamedIndividual ; rdfs:label "Amine Rahmani"@fr .
+:mobile-category-discount a owl:NamedIndividual ; rdfs:label "Semaine mobile"@fr .
+:samsung-brand-discount a owl:NamedIndividual ; rdfs:label "Sélection Samsung"@fr .
+:pc-percent-1 a owl:NamedIndividual ; rdfs:label "Offre informatique"@fr .
+:flash-sale-1 a owl:NamedIndividual ; rdfs:label "Vente flash NOVA"@fr .
+:student-perk a owl:NamedIndividual ; rdfs:label "Tarif étudiant"@fr .
+:audience-etudiant a owl:NamedIndividual ; rdfs:label "Clients etudiant"@fr .
+:premium-perk a owl:NamedIndividual ; rdfs:label "Avantage Premium"@fr .
+:audience-premium a owl:NamedIndividual ; rdfs:label "Clients premium"@fr .
+:nova10 a owl:NamedIndividual ; rdfs:label "Code NOVA10"@fr .
+:free-shipping a owl:NamedIndividual ; rdfs:label "Livraison offerte"@fr .
+:pc-ecouteurs-pack a owl:NamedIndividual ; rdfs:label "Pack PC + écouteurs"@fr .
+:brand-apple a :Marque .
+:brand-lenovo a :Marque .
+:brand-hp a :Marque .
+:brand-asus a :Marque .
+:brand-samsung a :Marque .
+:brand-xiaomi a :Marque .
+:brand-sony a :Marque .
+:brand-microsoft a :Marque .
+:brand-nintendo a :Marque .
+:brand-lg a :Marque .
+:cat-informatique a :Categorie .
+:cat-informatique a :CategoriePrincipale .
+:cat-mobiles a :Categorie .
+:cat-mobiles a :CategoriePrincipale .
+:cat-audio a :Categorie .
+:cat-audio a :CategoriePrincipale .
+:cat-gaming a :Categorie .
+:cat-gaming a :CategoriePrincipale .
+:cat-tv-image a :Categorie .
+:cat-tv-image a :CategoriePrincipale .
+:sub-smartphones a :Categorie .
+:sub-smartphones a :SousCategorie .
+:sub-tablettes a :Categorie .
+:sub-tablettes a :SousCategorie .
+:sub-pc-portables a :Categorie .
+:sub-pc-portables a :SousCategorie .
+:sub-pc-de-bureau a :Categorie .
+:sub-pc-de-bureau a :SousCategorie .
+:sub-televiseurs a :Categorie .
+:sub-televiseurs a :SousCategorie .
+:sub-consoles a :Categorie .
+:sub-consoles a :SousCategorie .
+:sub-ecouteurs a :Categorie .
+:sub-ecouteurs a :SousCategorie .
+:brand-apple-macbook-air-13-inch-m1-2020-1 a :Produit .
+:brand-apple-macbook-air-13-inch-m1-2020-1 a :Informatique .
+:brand-apple-macbook-air-13-inch-m1-2020-1 a :PCPortable .
+:brand-apple-macbook-air-13-inch-m2-2022-2 a :Produit .
+:brand-apple-macbook-air-13-inch-m2-2022-2 a :Informatique .
+:brand-apple-macbook-air-13-inch-m2-2022-2 a :PCPortable .
+:brand-apple-macbook-air-15-inch-m2-2023-3 a :Produit .
+:brand-apple-macbook-air-15-inch-m2-2023-3 a :Informatique .
+:brand-apple-macbook-air-15-inch-m2-2023-3 a :PCPortable .
+:brand-apple-macbook-air-13-inch-m3-2024-4 a :Produit .
+:brand-apple-macbook-air-13-inch-m3-2024-4 a :Informatique .
+:brand-apple-macbook-air-13-inch-m3-2024-4 a :PCPortable .
+:brand-apple-macbook-air-15-inch-m3-2024-5 a :Produit .
+:brand-apple-macbook-air-15-inch-m3-2024-5 a :Informatique .
+:brand-apple-macbook-air-15-inch-m3-2024-5 a :PCPortable .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 a :Produit .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 a :Informatique .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 a :PCPortable .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 a :Produit .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 a :Informatique .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 a :PCPortable .
+:brand-lenovo-thinkpad-t14-gen-4-3 a :Produit .
+:brand-lenovo-thinkpad-t14-gen-4-3 a :Informatique .
+:brand-lenovo-thinkpad-t14-gen-4-3 a :PCPortable .
+:brand-lenovo-thinkpad-t14-gen-5-4 a :Produit .
+:brand-lenovo-thinkpad-t14-gen-5-4 a :Informatique .
+:brand-lenovo-thinkpad-t14-gen-5-4 a :PCPortable .
+:brand-lenovo-ideapad-slim-5-14imh9-5 a :Produit .
+:brand-lenovo-ideapad-slim-5-14imh9-5 a :Informatique .
+:brand-lenovo-ideapad-slim-5-14imh9-5 a :PCPortable .
+:brand-hp-elitebook-840-g10-1 a :Produit .
+:brand-hp-elitebook-840-g10-1 a :Informatique .
+:brand-hp-elitebook-840-g10-1 a :PCPortable .
+:brand-hp-elitebook-840-g11-2 a :Produit .
+:brand-hp-elitebook-840-g11-2 a :Informatique .
+:brand-hp-elitebook-840-g11-2 a :PCPortable .
+:brand-hp-probook-440-g10-3 a :Produit .
+:brand-hp-probook-440-g10-3 a :Informatique .
+:brand-hp-probook-440-g10-3 a :PCPortable .
+:brand-hp-probook-440-g11-4 a :Produit .
+:brand-hp-probook-440-g11-4 a :Informatique .
+:brand-hp-probook-440-g11-4 a :PCPortable .
+:brand-hp-pavilion-plus-14-ey-5 a :Produit .
+:brand-hp-pavilion-plus-14-ey-5 a :Informatique .
+:brand-hp-pavilion-plus-14-ey-5 a :PCPortable .
+:brand-hp-prodesk-400-g9-sff-1 a :Produit .
+:brand-hp-prodesk-400-g9-sff-1 a :Informatique .
+:brand-hp-prodesk-400-g9-sff-1 a :PCDeBureau .
+:brand-hp-prodesk-600-g6-sff-2 a :Produit .
+:brand-hp-prodesk-600-g6-sff-2 a :Informatique .
+:brand-hp-prodesk-600-g6-sff-2 a :PCDeBureau .
+:brand-hp-elitedesk-800-g9-sff-3 a :Produit .
+:brand-hp-elitedesk-800-g9-sff-3 a :Informatique .
+:brand-hp-elitedesk-800-g9-sff-3 a :PCDeBureau .
+:brand-hp-elitedesk-800-g10-tower-4 a :Produit .
+:brand-hp-elitedesk-800-g10-tower-4 a :Informatique .
+:brand-hp-elitedesk-800-g10-tower-4 a :PCDeBureau .
+:brand-hp-omen-40l-gt21-5 a :Produit .
+:brand-hp-omen-40l-gt21-5 a :Informatique .
+:brand-hp-omen-40l-gt21-5 a :PCDeBureau .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 a :Produit .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 a :Informatique .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 a :PCDeBureau .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 a :Produit .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 a :Informatique .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 a :PCDeBureau .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 a :Produit .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 a :Informatique .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 a :PCDeBureau .
+:brand-lenovo-thinkstation-p3-tower-4 a :Produit .
+:brand-lenovo-thinkstation-p3-tower-4 a :Informatique .
+:brand-lenovo-thinkstation-p3-tower-4 a :PCDeBureau .
+:brand-lenovo-legion-tower-5-gen-8-5 a :Produit .
+:brand-lenovo-legion-tower-5-gen-8-5 a :Informatique .
+:brand-lenovo-legion-tower-5-gen-8-5 a :PCDeBureau .
+:brand-asus-expertcenter-d7-sff-d700-1 a :Produit .
+:brand-asus-expertcenter-d7-sff-d700-1 a :Informatique .
+:brand-asus-expertcenter-d7-sff-d700-1 a :PCDeBureau .
+:brand-asus-expertcenter-d5-sff-d500-2 a :Produit .
+:brand-asus-expertcenter-d5-sff-d500-2 a :Informatique .
+:brand-asus-expertcenter-d5-sff-d500-2 a :PCDeBureau .
+:brand-asus-expertcenter-pn64-mini-pc-3 a :Produit .
+:brand-asus-expertcenter-pn64-mini-pc-3 a :Informatique .
+:brand-asus-expertcenter-pn64-mini-pc-3 a :PCDeBureau .
+:brand-asus-rog-g22ch-4 a :Produit .
+:brand-asus-rog-g22ch-4 a :Informatique .
+:brand-asus-rog-g22ch-4 a :PCDeBureau .
+:brand-asus-rog-strix-g16ch-5 a :Produit .
+:brand-asus-rog-strix-g16ch-5 a :Informatique .
+:brand-asus-rog-strix-g16ch-5 a :PCDeBureau .
+:brand-apple-iphone-13-1 a :Produit .
+:brand-apple-iphone-13-1 a :Mobile .
+:brand-apple-iphone-13-1 a :Smartphone .
+:brand-apple-iphone-14-2 a :Produit .
+:brand-apple-iphone-14-2 a :Mobile .
+:brand-apple-iphone-14-2 a :Smartphone .
+:brand-apple-iphone-15-3 a :Produit .
+:brand-apple-iphone-15-3 a :Mobile .
+:brand-apple-iphone-15-3 a :Smartphone .
+:brand-apple-iphone-15-plus-4 a :Produit .
+:brand-apple-iphone-15-plus-4 a :Mobile .
+:brand-apple-iphone-15-plus-4 a :Smartphone .
+:brand-apple-iphone-16-5 a :Produit .
+:brand-apple-iphone-16-5 a :Mobile .
+:brand-apple-iphone-16-5 a :Smartphone .
+:brand-samsung-galaxy-s23-1 a :Produit .
+:brand-samsung-galaxy-s23-1 a :Mobile .
+:brand-samsung-galaxy-s23-1 a :Smartphone .
+:brand-samsung-galaxy-s23-ultra-2 a :Produit .
+:brand-samsung-galaxy-s23-ultra-2 a :Mobile .
+:brand-samsung-galaxy-s23-ultra-2 a :Smartphone .
+:brand-samsung-galaxy-s24-3 a :Produit .
+:brand-samsung-galaxy-s24-3 a :Mobile .
+:brand-samsung-galaxy-s24-3 a :Smartphone .
+:brand-samsung-galaxy-s24-4 a :Produit .
+:brand-samsung-galaxy-s24-4 a :Mobile .
+:brand-samsung-galaxy-s24-4 a :Smartphone .
+:brand-samsung-galaxy-s24-ultra-5 a :Produit .
+:brand-samsung-galaxy-s24-ultra-5 a :Mobile .
+:brand-samsung-galaxy-s24-ultra-5 a :Smartphone .
+:brand-xiaomi-xiaomi-13t-1 a :Produit .
+:brand-xiaomi-xiaomi-13t-1 a :Mobile .
+:brand-xiaomi-xiaomi-13t-1 a :Smartphone .
+:brand-xiaomi-xiaomi-13t-pro-2 a :Produit .
+:brand-xiaomi-xiaomi-13t-pro-2 a :Mobile .
+:brand-xiaomi-xiaomi-13t-pro-2 a :Smartphone .
+:brand-xiaomi-xiaomi-14-3 a :Produit .
+:brand-xiaomi-xiaomi-14-3 a :Mobile .
+:brand-xiaomi-xiaomi-14-3 a :Smartphone .
+:brand-xiaomi-xiaomi-14-ultra-4 a :Produit .
+:brand-xiaomi-xiaomi-14-ultra-4 a :Mobile .
+:brand-xiaomi-xiaomi-14-ultra-4 a :Smartphone .
+:brand-xiaomi-redmi-note-13-pro-5g-5 a :Produit .
+:brand-xiaomi-redmi-note-13-pro-5g-5 a :Mobile .
+:brand-xiaomi-redmi-note-13-pro-5g-5 a :Smartphone .
+:brand-apple-ipad-10th-generation-1 a :Produit .
+:brand-apple-ipad-10th-generation-1 a :Mobile .
+:brand-apple-ipad-10th-generation-1 a :Tablette .
+:brand-apple-ipad-mini-6th-generation-2 a :Produit .
+:brand-apple-ipad-mini-6th-generation-2 a :Mobile .
+:brand-apple-ipad-mini-6th-generation-2 a :Tablette .
+:brand-apple-ipad-air-11-inch-m2-3 a :Produit .
+:brand-apple-ipad-air-11-inch-m2-3 a :Mobile .
+:brand-apple-ipad-air-11-inch-m2-3 a :Tablette .
+:brand-apple-ipad-air-13-inch-m2-4 a :Produit .
+:brand-apple-ipad-air-13-inch-m2-4 a :Mobile .
+:brand-apple-ipad-air-13-inch-m2-4 a :Tablette .
+:brand-apple-ipad-pro-11-inch-m4-5 a :Produit .
+:brand-apple-ipad-pro-11-inch-m4-5 a :Mobile .
+:brand-apple-ipad-pro-11-inch-m4-5 a :Tablette .
+:brand-samsung-galaxy-tab-s9-1 a :Produit .
+:brand-samsung-galaxy-tab-s9-1 a :Mobile .
+:brand-samsung-galaxy-tab-s9-1 a :Tablette .
+:brand-samsung-galaxy-tab-s9-2 a :Produit .
+:brand-samsung-galaxy-tab-s9-2 a :Mobile .
+:brand-samsung-galaxy-tab-s9-2 a :Tablette .
+:brand-samsung-galaxy-tab-s9-ultra-3 a :Produit .
+:brand-samsung-galaxy-tab-s9-ultra-3 a :Mobile .
+:brand-samsung-galaxy-tab-s9-ultra-3 a :Tablette .
+:brand-samsung-galaxy-tab-s9-fe-4 a :Produit .
+:brand-samsung-galaxy-tab-s9-fe-4 a :Mobile .
+:brand-samsung-galaxy-tab-s9-fe-4 a :Tablette .
+:brand-samsung-galaxy-tab-s10-5 a :Produit .
+:brand-samsung-galaxy-tab-s10-5 a :Mobile .
+:brand-samsung-galaxy-tab-s10-5 a :Tablette .
+:brand-lenovo-tab-p12-1 a :Produit .
+:brand-lenovo-tab-p12-1 a :Mobile .
+:brand-lenovo-tab-p12-1 a :Tablette .
+:brand-lenovo-tab-m11-2 a :Produit .
+:brand-lenovo-tab-m11-2 a :Mobile .
+:brand-lenovo-tab-m11-2 a :Tablette .
+:brand-lenovo-tab-plus-3 a :Produit .
+:brand-lenovo-tab-plus-3 a :Mobile .
+:brand-lenovo-tab-plus-3 a :Tablette .
+:brand-lenovo-legion-tab-y700-2023-4 a :Produit .
+:brand-lenovo-legion-tab-y700-2023-4 a :Mobile .
+:brand-lenovo-legion-tab-y700-2023-4 a :Tablette .
+:brand-lenovo-tab-p11-pro-gen-2-5 a :Produit .
+:brand-lenovo-tab-p11-pro-gen-2-5 a :Mobile .
+:brand-lenovo-tab-p11-pro-gen-2-5 a :Tablette .
+:brand-apple-airpods-3rd-generation-1 a :Produit .
+:brand-apple-airpods-3rd-generation-1 a :Audio .
+:brand-apple-airpods-3rd-generation-1 a :Ecouteur .
+:brand-apple-airpods-4th-generation-2 a :Produit .
+:brand-apple-airpods-4th-generation-2 a :Audio .
+:brand-apple-airpods-4th-generation-2 a :Ecouteur .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 a :Produit .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 a :Audio .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 a :Ecouteur .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 a :Produit .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 a :Audio .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 a :Ecouteur .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 a :Produit .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 a :Audio .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 a :Ecouteur .
+:brand-samsung-galaxy-buds2-pro-1 a :Produit .
+:brand-samsung-galaxy-buds2-pro-1 a :Audio .
+:brand-samsung-galaxy-buds2-pro-1 a :Ecouteur .
+:brand-samsung-galaxy-buds-fe-2 a :Produit .
+:brand-samsung-galaxy-buds-fe-2 a :Audio .
+:brand-samsung-galaxy-buds-fe-2 a :Ecouteur .
+:brand-samsung-galaxy-buds3-3 a :Produit .
+:brand-samsung-galaxy-buds3-3 a :Audio .
+:brand-samsung-galaxy-buds3-3 a :Ecouteur .
+:brand-samsung-galaxy-buds3-pro-4 a :Produit .
+:brand-samsung-galaxy-buds3-pro-4 a :Audio .
+:brand-samsung-galaxy-buds3-pro-4 a :Ecouteur .
+:brand-samsung-galaxy-buds-live-5 a :Produit .
+:brand-samsung-galaxy-buds-live-5 a :Audio .
+:brand-samsung-galaxy-buds-live-5 a :Ecouteur .
+:brand-sony-wf-1000xm5-1 a :Produit .
+:brand-sony-wf-1000xm5-1 a :Audio .
+:brand-sony-wf-1000xm5-1 a :Ecouteur .
+:brand-sony-wf-1000xm4-2 a :Produit .
+:brand-sony-wf-1000xm4-2 a :Audio .
+:brand-sony-wf-1000xm4-2 a :Ecouteur .
+:brand-sony-wf-c700n-3 a :Produit .
+:brand-sony-wf-c700n-3 a :Audio .
+:brand-sony-wf-c700n-3 a :Ecouteur .
+:brand-sony-wf-c510-4 a :Produit .
+:brand-sony-wf-c510-4 a :Audio .
+:brand-sony-wf-c510-4 a :Ecouteur .
+:brand-sony-linkbuds-s-5 a :Produit .
+:brand-sony-linkbuds-s-5 a :Audio .
+:brand-sony-linkbuds-s-5 a :Ecouteur .
+:brand-sony-playstation-5-disc-edition-1 a :Produit .
+:brand-sony-playstation-5-disc-edition-1 a :Gaming .
+:brand-sony-playstation-5-disc-edition-1 a :Console .
+:brand-sony-playstation-5-digital-edition-2 a :Produit .
+:brand-sony-playstation-5-digital-edition-2 a :Gaming .
+:brand-sony-playstation-5-digital-edition-2 a :Console .
+:brand-sony-playstation-5-pro-3 a :Produit .
+:brand-sony-playstation-5-pro-3 a :Gaming .
+:brand-sony-playstation-5-pro-3 a :Console .
+:brand-sony-playstation-4-slim-1tb-4 a :Produit .
+:brand-sony-playstation-4-slim-1tb-4 a :Gaming .
+:brand-sony-playstation-4-slim-1tb-4 a :Console .
+:brand-sony-playstation-4-pro-1tb-5 a :Produit .
+:brand-sony-playstation-4-pro-1tb-5 a :Gaming .
+:brand-sony-playstation-4-pro-1tb-5 a :Console .
+:brand-microsoft-xbox-series-x-1tb-1 a :Produit .
+:brand-microsoft-xbox-series-x-1tb-1 a :Gaming .
+:brand-microsoft-xbox-series-x-1tb-1 a :Console .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 a :Produit .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 a :Gaming .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 a :Console .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 a :Produit .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 a :Gaming .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 a :Console .
+:brand-microsoft-xbox-one-x-1tb-4 a :Produit .
+:brand-microsoft-xbox-one-x-1tb-4 a :Gaming .
+:brand-microsoft-xbox-one-x-1tb-4 a :Console .
+:brand-microsoft-xbox-one-s-1tb-5 a :Produit .
+:brand-microsoft-xbox-one-s-1tb-5 a :Gaming .
+:brand-microsoft-xbox-one-s-1tb-5 a :Console .
+:brand-nintendo-nintendo-switch-oled-model-1 a :Produit .
+:brand-nintendo-nintendo-switch-oled-model-1 a :Gaming .
+:brand-nintendo-nintendo-switch-oled-model-1 a :Console .
+:brand-nintendo-nintendo-switch-lite-2 a :Produit .
+:brand-nintendo-nintendo-switch-lite-2 a :Gaming .
+:brand-nintendo-nintendo-switch-lite-2 a :Console .
+:brand-nintendo-nintendo-switch-2019-3 a :Produit .
+:brand-nintendo-nintendo-switch-2019-3 a :Gaming .
+:brand-nintendo-nintendo-switch-2019-3 a :Console .
+:brand-nintendo-nintendo-switch-2-4 a :Produit .
+:brand-nintendo-nintendo-switch-2-4 a :Gaming .
+:brand-nintendo-nintendo-switch-2-4 a :Console .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 a :Produit .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 a :Gaming .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 a :Console .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 a :Produit .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 a :TVImage .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 a :Televiseur .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 a :Produit .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 a :TVImage .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 a :Televiseur .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 a :Produit .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 a :TVImage .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 a :Televiseur .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 a :Produit .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 a :TVImage .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 a :Televiseur .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 a :Produit .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 a :TVImage .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 a :Televiseur .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 a :Produit .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 a :TVImage .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 a :Televiseur .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 a :Produit .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 a :TVImage .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 a :Televiseur .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 a :Produit .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 a :TVImage .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 a :Televiseur .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 a :Produit .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 a :TVImage .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 a :Televiseur .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 a :Produit .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 a :TVImage .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 a :Televiseur .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 a :Produit .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 a :TVImage .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 a :Televiseur .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 a :Produit .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 a :TVImage .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 a :Televiseur .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 a :Produit .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 a :TVImage .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 a :Televiseur .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 a :Produit .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 a :TVImage .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 a :Televiseur .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 a :Produit .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 a :TVImage .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 a :Televiseur .
+:customer-001 a :Client .
+:customer-001 a :ClientStandard .
+:customer-002 a :Client .
+:customer-002 a :ClientEtudiant .
+:customer-003 a :Client .
+:customer-003 a :ClientPremium .
+:customer-004 a :Client .
+:customer-004 a :ClientStandard .
+:customer-005 a :Client .
+:customer-005 a :ClientEtudiant .
+:customer-006 a :Client .
+:customer-006 a :ClientPremium .
+:mobile-category-discount a :Promotion .
+:mobile-category-discount a :ReductionCategorie .
+:samsung-brand-discount a :Promotion .
+:samsung-brand-discount a :ReductionMarque .
+:pc-percent-1 a :Promotion .
+:pc-percent-1 a :ReductionPourcentage .
+:flash-sale-1 a :Promotion .
+:flash-sale-1 a :VenteFlash .
+:student-perk a :Promotion .
+:student-perk a :ReductionClient .
+:audience-etudiant a :ClientEtudiant .
+:audience-etudiant a :Client .
+:premium-perk a :Promotion .
+:premium-perk a :ReductionClient .
+:audience-premium a :ClientPremium .
+:audience-premium a :Client .
+:nova10 a :Promotion .
+:nova10 a :CodePromo .
+:free-shipping a :Promotion .
+:free-shipping a :LivraisonOfferte .
+:pc-ecouteurs-pack a :Promotion .
+:pc-ecouteurs-pack a :Pack .
+
+# ABox : rôles
+:sub-smartphones :sousCategorieDe :cat-mobiles .
+:sub-tablettes :sousCategorieDe :cat-mobiles .
+:sub-pc-portables :sousCategorieDe :cat-informatique .
+:sub-pc-de-bureau :sousCategorieDe :cat-informatique .
+:sub-televiseurs :sousCategorieDe :cat-tv-image .
+:sub-consoles :sousCategorieDe :cat-gaming .
+:sub-ecouteurs :sousCategorieDe :cat-audio .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :aMarque :brand-apple .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :appartientASousCategorie :sub-pc-portables .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :aMarque :brand-apple .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :appartientASousCategorie :sub-pc-portables .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :aMarque :brand-apple .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :appartientASousCategorie :sub-pc-portables .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :aMarque :brand-apple .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :appartientASousCategorie :sub-pc-portables .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :aMarque :brand-apple .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :appartientASousCategorie :sub-pc-portables .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :aMarque :brand-lenovo .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :appartientASousCategorie :sub-pc-portables .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :aMarque :brand-lenovo .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :appartientASousCategorie :sub-pc-portables .
+:brand-lenovo-thinkpad-t14-gen-4-3 :aMarque :brand-lenovo .
+:brand-lenovo-thinkpad-t14-gen-4-3 :appartientASousCategorie :sub-pc-portables .
+:brand-lenovo-thinkpad-t14-gen-5-4 :aMarque :brand-lenovo .
+:brand-lenovo-thinkpad-t14-gen-5-4 :appartientASousCategorie :sub-pc-portables .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :aMarque :brand-lenovo .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :appartientASousCategorie :sub-pc-portables .
+:brand-hp-elitebook-840-g10-1 :aMarque :brand-hp .
+:brand-hp-elitebook-840-g10-1 :appartientASousCategorie :sub-pc-portables .
+:brand-hp-elitebook-840-g11-2 :aMarque :brand-hp .
+:brand-hp-elitebook-840-g11-2 :appartientASousCategorie :sub-pc-portables .
+:brand-hp-probook-440-g10-3 :aMarque :brand-hp .
+:brand-hp-probook-440-g10-3 :appartientASousCategorie :sub-pc-portables .
+:brand-hp-probook-440-g11-4 :aMarque :brand-hp .
+:brand-hp-probook-440-g11-4 :appartientASousCategorie :sub-pc-portables .
+:brand-hp-pavilion-plus-14-ey-5 :aMarque :brand-hp .
+:brand-hp-pavilion-plus-14-ey-5 :appartientASousCategorie :sub-pc-portables .
+:brand-hp-prodesk-400-g9-sff-1 :aMarque :brand-hp .
+:brand-hp-prodesk-400-g9-sff-1 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-hp-prodesk-600-g6-sff-2 :aMarque :brand-hp .
+:brand-hp-prodesk-600-g6-sff-2 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-hp-elitedesk-800-g9-sff-3 :aMarque :brand-hp .
+:brand-hp-elitedesk-800-g9-sff-3 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-hp-elitedesk-800-g10-tower-4 :aMarque :brand-hp .
+:brand-hp-elitedesk-800-g10-tower-4 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-hp-omen-40l-gt21-5 :aMarque :brand-hp .
+:brand-hp-omen-40l-gt21-5 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :aMarque :brand-lenovo .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :aMarque :brand-lenovo .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :aMarque :brand-lenovo .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-lenovo-thinkstation-p3-tower-4 :aMarque :brand-lenovo .
+:brand-lenovo-thinkstation-p3-tower-4 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-lenovo-legion-tower-5-gen-8-5 :aMarque :brand-lenovo .
+:brand-lenovo-legion-tower-5-gen-8-5 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-asus-expertcenter-d7-sff-d700-1 :aMarque :brand-asus .
+:brand-asus-expertcenter-d7-sff-d700-1 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-asus-expertcenter-d5-sff-d500-2 :aMarque :brand-asus .
+:brand-asus-expertcenter-d5-sff-d500-2 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-asus-expertcenter-pn64-mini-pc-3 :aMarque :brand-asus .
+:brand-asus-expertcenter-pn64-mini-pc-3 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-asus-rog-g22ch-4 :aMarque :brand-asus .
+:brand-asus-rog-g22ch-4 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-asus-rog-strix-g16ch-5 :aMarque :brand-asus .
+:brand-asus-rog-strix-g16ch-5 :appartientASousCategorie :sub-pc-de-bureau .
+:brand-apple-iphone-13-1 :aMarque :brand-apple .
+:brand-apple-iphone-13-1 :appartientASousCategorie :sub-smartphones .
+:brand-apple-iphone-14-2 :aMarque :brand-apple .
+:brand-apple-iphone-14-2 :appartientASousCategorie :sub-smartphones .
+:brand-apple-iphone-15-3 :aMarque :brand-apple .
+:brand-apple-iphone-15-3 :appartientASousCategorie :sub-smartphones .
+:brand-apple-iphone-15-plus-4 :aMarque :brand-apple .
+:brand-apple-iphone-15-plus-4 :appartientASousCategorie :sub-smartphones .
+:brand-apple-iphone-16-5 :aMarque :brand-apple .
+:brand-apple-iphone-16-5 :appartientASousCategorie :sub-smartphones .
+:brand-samsung-galaxy-s23-1 :aMarque :brand-samsung .
+:brand-samsung-galaxy-s23-1 :appartientASousCategorie :sub-smartphones .
+:brand-samsung-galaxy-s23-ultra-2 :aMarque :brand-samsung .
+:brand-samsung-galaxy-s23-ultra-2 :appartientASousCategorie :sub-smartphones .
+:brand-samsung-galaxy-s24-3 :aMarque :brand-samsung .
+:brand-samsung-galaxy-s24-3 :appartientASousCategorie :sub-smartphones .
+:brand-samsung-galaxy-s24-4 :aMarque :brand-samsung .
+:brand-samsung-galaxy-s24-4 :appartientASousCategorie :sub-smartphones .
+:brand-samsung-galaxy-s24-ultra-5 :aMarque :brand-samsung .
+:brand-samsung-galaxy-s24-ultra-5 :appartientASousCategorie :sub-smartphones .
+:brand-xiaomi-xiaomi-13t-1 :aMarque :brand-xiaomi .
+:brand-xiaomi-xiaomi-13t-1 :appartientASousCategorie :sub-smartphones .
+:brand-xiaomi-xiaomi-13t-pro-2 :aMarque :brand-xiaomi .
+:brand-xiaomi-xiaomi-13t-pro-2 :appartientASousCategorie :sub-smartphones .
+:brand-xiaomi-xiaomi-14-3 :aMarque :brand-xiaomi .
+:brand-xiaomi-xiaomi-14-3 :appartientASousCategorie :sub-smartphones .
+:brand-xiaomi-xiaomi-14-ultra-4 :aMarque :brand-xiaomi .
+:brand-xiaomi-xiaomi-14-ultra-4 :appartientASousCategorie :sub-smartphones .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :aMarque :brand-xiaomi .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :appartientASousCategorie :sub-smartphones .
+:brand-apple-ipad-10th-generation-1 :aMarque :brand-apple .
+:brand-apple-ipad-10th-generation-1 :appartientASousCategorie :sub-tablettes .
+:brand-apple-ipad-mini-6th-generation-2 :aMarque :brand-apple .
+:brand-apple-ipad-mini-6th-generation-2 :appartientASousCategorie :sub-tablettes .
+:brand-apple-ipad-air-11-inch-m2-3 :aMarque :brand-apple .
+:brand-apple-ipad-air-11-inch-m2-3 :appartientASousCategorie :sub-tablettes .
+:brand-apple-ipad-air-13-inch-m2-4 :aMarque :brand-apple .
+:brand-apple-ipad-air-13-inch-m2-4 :appartientASousCategorie :sub-tablettes .
+:brand-apple-ipad-pro-11-inch-m4-5 :aMarque :brand-apple .
+:brand-apple-ipad-pro-11-inch-m4-5 :appartientASousCategorie :sub-tablettes .
+:brand-samsung-galaxy-tab-s9-1 :aMarque :brand-samsung .
+:brand-samsung-galaxy-tab-s9-1 :appartientASousCategorie :sub-tablettes .
+:brand-samsung-galaxy-tab-s9-2 :aMarque :brand-samsung .
+:brand-samsung-galaxy-tab-s9-2 :appartientASousCategorie :sub-tablettes .
+:brand-samsung-galaxy-tab-s9-ultra-3 :aMarque :brand-samsung .
+:brand-samsung-galaxy-tab-s9-ultra-3 :appartientASousCategorie :sub-tablettes .
+:brand-samsung-galaxy-tab-s9-fe-4 :aMarque :brand-samsung .
+:brand-samsung-galaxy-tab-s9-fe-4 :appartientASousCategorie :sub-tablettes .
+:brand-samsung-galaxy-tab-s10-5 :aMarque :brand-samsung .
+:brand-samsung-galaxy-tab-s10-5 :appartientASousCategorie :sub-tablettes .
+:brand-lenovo-tab-p12-1 :aMarque :brand-lenovo .
+:brand-lenovo-tab-p12-1 :appartientASousCategorie :sub-tablettes .
+:brand-lenovo-tab-m11-2 :aMarque :brand-lenovo .
+:brand-lenovo-tab-m11-2 :appartientASousCategorie :sub-tablettes .
+:brand-lenovo-tab-plus-3 :aMarque :brand-lenovo .
+:brand-lenovo-tab-plus-3 :appartientASousCategorie :sub-tablettes .
+:brand-lenovo-legion-tab-y700-2023-4 :aMarque :brand-lenovo .
+:brand-lenovo-legion-tab-y700-2023-4 :appartientASousCategorie :sub-tablettes .
+:brand-lenovo-tab-p11-pro-gen-2-5 :aMarque :brand-lenovo .
+:brand-lenovo-tab-p11-pro-gen-2-5 :appartientASousCategorie :sub-tablettes .
+:brand-apple-airpods-3rd-generation-1 :aMarque :brand-apple .
+:brand-apple-airpods-3rd-generation-1 :appartientASousCategorie :sub-ecouteurs .
+:brand-apple-airpods-4th-generation-2 :aMarque :brand-apple .
+:brand-apple-airpods-4th-generation-2 :appartientASousCategorie :sub-ecouteurs .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :aMarque :brand-apple .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :appartientASousCategorie :sub-ecouteurs .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :aMarque :brand-apple .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :appartientASousCategorie :sub-ecouteurs .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :aMarque :brand-apple .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :appartientASousCategorie :sub-ecouteurs .
+:brand-samsung-galaxy-buds2-pro-1 :aMarque :brand-samsung .
+:brand-samsung-galaxy-buds2-pro-1 :appartientASousCategorie :sub-ecouteurs .
+:brand-samsung-galaxy-buds-fe-2 :aMarque :brand-samsung .
+:brand-samsung-galaxy-buds-fe-2 :appartientASousCategorie :sub-ecouteurs .
+:brand-samsung-galaxy-buds3-3 :aMarque :brand-samsung .
+:brand-samsung-galaxy-buds3-3 :appartientASousCategorie :sub-ecouteurs .
+:brand-samsung-galaxy-buds3-pro-4 :aMarque :brand-samsung .
+:brand-samsung-galaxy-buds3-pro-4 :appartientASousCategorie :sub-ecouteurs .
+:brand-samsung-galaxy-buds-live-5 :aMarque :brand-samsung .
+:brand-samsung-galaxy-buds-live-5 :appartientASousCategorie :sub-ecouteurs .
+:brand-sony-wf-1000xm5-1 :aMarque :brand-sony .
+:brand-sony-wf-1000xm5-1 :appartientASousCategorie :sub-ecouteurs .
+:brand-sony-wf-1000xm4-2 :aMarque :brand-sony .
+:brand-sony-wf-1000xm4-2 :appartientASousCategorie :sub-ecouteurs .
+:brand-sony-wf-c700n-3 :aMarque :brand-sony .
+:brand-sony-wf-c700n-3 :appartientASousCategorie :sub-ecouteurs .
+:brand-sony-wf-c510-4 :aMarque :brand-sony .
+:brand-sony-wf-c510-4 :appartientASousCategorie :sub-ecouteurs .
+:brand-sony-linkbuds-s-5 :aMarque :brand-sony .
+:brand-sony-linkbuds-s-5 :appartientASousCategorie :sub-ecouteurs .
+:brand-sony-playstation-5-disc-edition-1 :aMarque :brand-sony .
+:brand-sony-playstation-5-disc-edition-1 :appartientASousCategorie :sub-consoles .
+:brand-sony-playstation-5-digital-edition-2 :aMarque :brand-sony .
+:brand-sony-playstation-5-digital-edition-2 :appartientASousCategorie :sub-consoles .
+:brand-sony-playstation-5-pro-3 :aMarque :brand-sony .
+:brand-sony-playstation-5-pro-3 :appartientASousCategorie :sub-consoles .
+:brand-sony-playstation-4-slim-1tb-4 :aMarque :brand-sony .
+:brand-sony-playstation-4-slim-1tb-4 :appartientASousCategorie :sub-consoles .
+:brand-sony-playstation-4-pro-1tb-5 :aMarque :brand-sony .
+:brand-sony-playstation-4-pro-1tb-5 :appartientASousCategorie :sub-consoles .
+:brand-microsoft-xbox-series-x-1tb-1 :aMarque :brand-microsoft .
+:brand-microsoft-xbox-series-x-1tb-1 :appartientASousCategorie :sub-consoles .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :aMarque :brand-microsoft .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :appartientASousCategorie :sub-consoles .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :aMarque :brand-microsoft .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :appartientASousCategorie :sub-consoles .
+:brand-microsoft-xbox-one-x-1tb-4 :aMarque :brand-microsoft .
+:brand-microsoft-xbox-one-x-1tb-4 :appartientASousCategorie :sub-consoles .
+:brand-microsoft-xbox-one-s-1tb-5 :aMarque :brand-microsoft .
+:brand-microsoft-xbox-one-s-1tb-5 :appartientASousCategorie :sub-consoles .
+:brand-nintendo-nintendo-switch-oled-model-1 :aMarque :brand-nintendo .
+:brand-nintendo-nintendo-switch-oled-model-1 :appartientASousCategorie :sub-consoles .
+:brand-nintendo-nintendo-switch-lite-2 :aMarque :brand-nintendo .
+:brand-nintendo-nintendo-switch-lite-2 :appartientASousCategorie :sub-consoles .
+:brand-nintendo-nintendo-switch-2019-3 :aMarque :brand-nintendo .
+:brand-nintendo-nintendo-switch-2019-3 :appartientASousCategorie :sub-consoles .
+:brand-nintendo-nintendo-switch-2-4 :aMarque :brand-nintendo .
+:brand-nintendo-nintendo-switch-2-4 :appartientASousCategorie :sub-consoles .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :aMarque :brand-nintendo .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :appartientASousCategorie :sub-consoles .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :aMarque :brand-samsung .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :appartientASousCategorie :sub-televiseurs .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :aMarque :brand-samsung .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :appartientASousCategorie :sub-televiseurs .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :aMarque :brand-samsung .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :appartientASousCategorie :sub-televiseurs .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :aMarque :brand-samsung .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :appartientASousCategorie :sub-televiseurs .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :aMarque :brand-samsung .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :appartientASousCategorie :sub-televiseurs .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :aMarque :brand-lg .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :appartientASousCategorie :sub-televiseurs .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :aMarque :brand-lg .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :appartientASousCategorie :sub-televiseurs .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :aMarque :brand-lg .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :appartientASousCategorie :sub-televiseurs .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :aMarque :brand-lg .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :appartientASousCategorie :sub-televiseurs .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :aMarque :brand-lg .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :appartientASousCategorie :sub-televiseurs .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :aMarque :brand-sony .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :appartientASousCategorie :sub-televiseurs .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :aMarque :brand-sony .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :appartientASousCategorie :sub-televiseurs .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :aMarque :brand-sony .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :appartientASousCategorie :sub-televiseurs .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :aMarque :brand-sony .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :appartientASousCategorie :sub-televiseurs .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :aMarque :brand-sony .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :appartientASousCategorie :sub-televiseurs .
+:customer-001 :achete :brand-apple-macbook-air-13-inch-m1-2020-1 .
+:customer-001 :achete :brand-hp-probook-440-g11-4 .
+:customer-002 :achete :brand-sony-wf-1000xm4-2 .
+:customer-002 :achete :brand-microsoft-xbox-one-s-1tb-5 .
+:customer-003 :achete :brand-samsung-galaxy-s24-3 .
+:customer-003 :achete :brand-samsung-galaxy-tab-s9-1 .
+:customer-004 :achete :brand-apple-macbook-air-13-inch-m3-2024-4 .
+:customer-004 :achete :brand-hp-prodesk-600-g6-sff-2 .
+:customer-005 :achete :brand-sony-linkbuds-s-5 .
+:customer-005 :achete :brand-nintendo-nintendo-switch-2019-3 .
+:customer-006 :achete :brand-xiaomi-xiaomi-13t-1 .
+:customer-006 :achete :brand-samsung-galaxy-tab-s9-fe-4 .
+:mobile-category-discount :cibleCategorie :cat-mobiles .
+:samsung-brand-discount :cibleMarque :brand-samsung .
+:pc-percent-1 :cibleProduit :brand-apple-macbook-air-13-inch-m1-2020-1 .
+:pc-percent-1 :cibleProduit :brand-samsung-galaxy-s24-3 .
+:pc-percent-1 :cibleProduit :brand-sony-linkbuds-s-5 .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :beneficieDe :pc-percent-1 .
+:brand-samsung-galaxy-s24-3 :beneficieDe :pc-percent-1 .
+:brand-sony-linkbuds-s-5 :beneficieDe :pc-percent-1 .
+:flash-sale-1 :cibleProduit :brand-apple-macbook-air-13-inch-m1-2020-1 .
+:flash-sale-1 :cibleProduit :brand-xiaomi-xiaomi-13t-pro-2 .
+:flash-sale-1 :cibleProduit :brand-microsoft-xbox-series-s-1tb-carbon-black-3 .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :beneficieDe :flash-sale-1 .
+:brand-xiaomi-xiaomi-13t-pro-2 :beneficieDe :flash-sale-1 .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :beneficieDe :flash-sale-1 .
+:student-perk :cibleClient :audience-etudiant .
+:premium-perk :cibleClient :audience-premium .
+:pc-ecouteurs-pack :cibleProduit :brand-lenovo-thinkpad-x1-carbon-gen-11-1 .
+:pc-ecouteurs-pack :cibleProduit :brand-apple-airpods-3rd-generation-1 .
+
+# ABox : propriétés de données
+:brand-apple :nom "Apple"^^xsd:string .
+:brand-apple :paysOrigine "États-Unis"^^xsd:string .
+:brand-lenovo :nom "Lenovo"^^xsd:string .
+:brand-lenovo :paysOrigine "Chine"^^xsd:string .
+:brand-hp :nom "HP"^^xsd:string .
+:brand-hp :paysOrigine "États-Unis"^^xsd:string .
+:brand-asus :nom "Asus"^^xsd:string .
+:brand-asus :paysOrigine "Taïwan"^^xsd:string .
+:brand-samsung :nom "Samsung"^^xsd:string .
+:brand-samsung :paysOrigine "Corée du Sud"^^xsd:string .
+:brand-xiaomi :nom "Xiaomi"^^xsd:string .
+:brand-xiaomi :paysOrigine "Chine"^^xsd:string .
+:brand-sony :nom "Sony"^^xsd:string .
+:brand-sony :paysOrigine "Japon"^^xsd:string .
+:brand-microsoft :nom "Microsoft"^^xsd:string .
+:brand-microsoft :paysOrigine "États-Unis"^^xsd:string .
+:brand-nintendo :nom "Nintendo"^^xsd:string .
+:brand-nintendo :paysOrigine "Japon"^^xsd:string .
+:brand-lg :nom "LG"^^xsd:string .
+:brand-lg :paysOrigine "Corée du Sud"^^xsd:string .
+:cat-informatique :nom "Informatique"^^xsd:string .
+:cat-mobiles :nom "Mobiles"^^xsd:string .
+:cat-audio :nom "Audio"^^xsd:string .
+:cat-gaming :nom "Gaming"^^xsd:string .
+:cat-tv-image :nom "TV & image"^^xsd:string .
+:sub-smartphones :nom "Smartphones"^^xsd:string .
+:sub-tablettes :nom "Tablettes"^^xsd:string .
+:sub-pc-portables :nom "PC portables"^^xsd:string .
+:sub-pc-de-bureau :nom "PC de bureau"^^xsd:string .
+:sub-televiseurs :nom "Téléviseurs"^^xsd:string .
+:sub-consoles :nom "Consoles"^^xsd:string .
+:sub-ecouteurs :nom "Écouteurs"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :nom "Apple MacBook Air 13-inch M1 (2020)"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :aPrix "68800"^^xsd:decimal .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :aStock "1"^^xsd:integer .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :aNote "3.5"^^xsd:decimal .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :caracteristique__cran "13,3″"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m1-2020-1 :caracteristique_Syst_me "macOS"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :nom "Apple MacBook Air 13-inch M2 (2022)"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :aPrix "85000"^^xsd:decimal .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :aStock "12"^^xsd:integer .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :aNote "4.2"^^xsd:decimal .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :caracteristique__cran "14″"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m2-2022-2 :caracteristique_Syst_me "macOS"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :nom "Apple MacBook Air 15-inch M2 (2023)"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :aPrix "102500"^^xsd:decimal .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :aStock "19"^^xsd:integer .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :aNote "4.9"^^xsd:decimal .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :caracteristique__cran "14″"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m2-2023-3 :caracteristique_Syst_me "macOS"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :nom "Apple MacBook Air 13-inch M3 (2024)"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :aPrix "120000"^^xsd:decimal .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :aStock "26"^^xsd:integer .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :aNote "4.1"^^xsd:decimal .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :caracteristique__cran "15,6″"^^xsd:string .
+:brand-apple-macbook-air-13-inch-m3-2024-4 :caracteristique_Syst_me "macOS"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :nom "Apple MacBook Air 15-inch M3 (2024)"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :aPrix "140000"^^xsd:decimal .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :aStock "33"^^xsd:integer .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :aNote "4.8"^^xsd:decimal .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :caracteristique__cran "16″"^^xsd:string .
+:brand-apple-macbook-air-15-inch-m3-2024-5 :caracteristique_Syst_me "macOS"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :nom "Lenovo ThinkPad X1 Carbon Gen 11"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :aPrix "68800"^^xsd:decimal .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :aStock "40"^^xsd:integer .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :aNote "4"^^xsd:decimal .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :caracteristique__cran "13,3″"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-11-1 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :nom "Lenovo ThinkPad X1 Carbon Gen 12"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :aPrix "85000"^^xsd:decimal .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :aStock "47"^^xsd:integer .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :aNote "4.7"^^xsd:decimal .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :caracteristique__cran "14″"^^xsd:string .
+:brand-lenovo-thinkpad-x1-carbon-gen-12-2 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-4-3 :nom "Lenovo ThinkPad T14 Gen 4"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-4-3 :aPrix "102500"^^xsd:decimal .
+:brand-lenovo-thinkpad-t14-gen-4-3 :aStock "11"^^xsd:integer .
+:brand-lenovo-thinkpad-t14-gen-4-3 :aNote "3.9"^^xsd:decimal .
+:brand-lenovo-thinkpad-t14-gen-4-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-4-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-4-3 :caracteristique__cran "14″"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-4-3 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-5-4 :nom "Lenovo ThinkPad T14 Gen 5"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-5-4 :aPrix "120000"^^xsd:decimal .
+:brand-lenovo-thinkpad-t14-gen-5-4 :aStock "18"^^xsd:integer .
+:brand-lenovo-thinkpad-t14-gen-5-4 :aNote "4.6"^^xsd:decimal .
+:brand-lenovo-thinkpad-t14-gen-5-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-5-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-5-4 :caracteristique__cran "15,6″"^^xsd:string .
+:brand-lenovo-thinkpad-t14-gen-5-4 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :nom "Lenovo IdeaPad Slim 5 14IMH9"^^xsd:string .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :aPrix "140000"^^xsd:decimal .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :aStock "25"^^xsd:integer .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :aNote "3.8"^^xsd:decimal .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :caracteristique__cran "16″"^^xsd:string .
+:brand-lenovo-ideapad-slim-5-14imh9-5 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-hp-elitebook-840-g10-1 :nom "HP EliteBook 840 G10"^^xsd:string .
+:brand-hp-elitebook-840-g10-1 :aPrix "68800"^^xsd:decimal .
+:brand-hp-elitebook-840-g10-1 :aStock "32"^^xsd:integer .
+:brand-hp-elitebook-840-g10-1 :aNote "4.5"^^xsd:decimal .
+:brand-hp-elitebook-840-g10-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-hp-elitebook-840-g10-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-hp-elitebook-840-g10-1 :caracteristique__cran "13,3″"^^xsd:string .
+:brand-hp-elitebook-840-g10-1 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-hp-elitebook-840-g11-2 :nom "HP EliteBook 840 G11"^^xsd:string .
+:brand-hp-elitebook-840-g11-2 :aPrix "85000"^^xsd:decimal .
+:brand-hp-elitebook-840-g11-2 :aStock "39"^^xsd:integer .
+:brand-hp-elitebook-840-g11-2 :aNote "3.7"^^xsd:decimal .
+:brand-hp-elitebook-840-g11-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-hp-elitebook-840-g11-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-hp-elitebook-840-g11-2 :caracteristique__cran "14″"^^xsd:string .
+:brand-hp-elitebook-840-g11-2 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-hp-probook-440-g10-3 :nom "HP ProBook 440 G10"^^xsd:string .
+:brand-hp-probook-440-g10-3 :aPrix "102500"^^xsd:decimal .
+:brand-hp-probook-440-g10-3 :aStock "46"^^xsd:integer .
+:brand-hp-probook-440-g10-3 :aNote "4.4"^^xsd:decimal .
+:brand-hp-probook-440-g10-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-hp-probook-440-g10-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-hp-probook-440-g10-3 :caracteristique__cran "14″"^^xsd:string .
+:brand-hp-probook-440-g10-3 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-hp-probook-440-g11-4 :nom "HP ProBook 440 G11"^^xsd:string .
+:brand-hp-probook-440-g11-4 :aPrix "120000"^^xsd:decimal .
+:brand-hp-probook-440-g11-4 :aStock "10"^^xsd:integer .
+:brand-hp-probook-440-g11-4 :aNote "3.6"^^xsd:decimal .
+:brand-hp-probook-440-g11-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-hp-probook-440-g11-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-hp-probook-440-g11-4 :caracteristique__cran "15,6″"^^xsd:string .
+:brand-hp-probook-440-g11-4 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-hp-pavilion-plus-14-ey-5 :nom "HP Pavilion Plus 14-ey"^^xsd:string .
+:brand-hp-pavilion-plus-14-ey-5 :aPrix "140000"^^xsd:decimal .
+:brand-hp-pavilion-plus-14-ey-5 :aStock "17"^^xsd:integer .
+:brand-hp-pavilion-plus-14-ey-5 :aNote "4.3"^^xsd:decimal .
+:brand-hp-pavilion-plus-14-ey-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-hp-pavilion-plus-14-ey-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-hp-pavilion-plus-14-ey-5 :caracteristique__cran "16″"^^xsd:string .
+:brand-hp-pavilion-plus-14-ey-5 :caracteristique_Syst_me "Windows 11"^^xsd:string .
+:brand-hp-prodesk-400-g9-sff-1 :nom "HP ProDesk 400 G9 SFF"^^xsd:string .
+:brand-hp-prodesk-400-g9-sff-1 :aPrix "82500"^^xsd:decimal .
+:brand-hp-prodesk-400-g9-sff-1 :aStock "24"^^xsd:integer .
+:brand-hp-prodesk-400-g9-sff-1 :aNote "3.5"^^xsd:decimal .
+:brand-hp-prodesk-400-g9-sff-1 :caracteristique_Processeur "Intel Core i3"^^xsd:string .
+:brand-hp-prodesk-400-g9-sff-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-hp-prodesk-400-g9-sff-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-hp-prodesk-400-g9-sff-1 :caracteristique_Format "Mini"^^xsd:string .
+:brand-hp-prodesk-600-g6-sff-2 :nom "HP ProDesk 600 G6 SFF"^^xsd:string .
+:brand-hp-prodesk-600-g6-sff-2 :aPrix "102000"^^xsd:decimal .
+:brand-hp-prodesk-600-g6-sff-2 :aStock "31"^^xsd:integer .
+:brand-hp-prodesk-600-g6-sff-2 :aNote "4.2"^^xsd:decimal .
+:brand-hp-prodesk-600-g6-sff-2 :caracteristique_Processeur "Intel Core i5"^^xsd:string .
+:brand-hp-prodesk-600-g6-sff-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-hp-prodesk-600-g6-sff-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-hp-prodesk-600-g6-sff-2 :caracteristique_Format "SFF"^^xsd:string .
+:brand-hp-elitedesk-800-g9-sff-3 :nom "HP EliteDesk 800 G9 SFF"^^xsd:string .
+:brand-hp-elitedesk-800-g9-sff-3 :aPrix "123000"^^xsd:decimal .
+:brand-hp-elitedesk-800-g9-sff-3 :aStock "38"^^xsd:integer .
+:brand-hp-elitedesk-800-g9-sff-3 :aNote "4.9"^^xsd:decimal .
+:brand-hp-elitedesk-800-g9-sff-3 :caracteristique_Processeur "Intel Core i5"^^xsd:string .
+:brand-hp-elitedesk-800-g9-sff-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-hp-elitedesk-800-g9-sff-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-hp-elitedesk-800-g9-sff-3 :caracteristique_Format "SFF"^^xsd:string .
+:brand-hp-elitedesk-800-g10-tower-4 :nom "HP EliteDesk 800 G10 Tower"^^xsd:string .
+:brand-hp-elitedesk-800-g10-tower-4 :aPrix "144000"^^xsd:decimal .
+:brand-hp-elitedesk-800-g10-tower-4 :aStock "45"^^xsd:integer .
+:brand-hp-elitedesk-800-g10-tower-4 :aNote "4.1"^^xsd:decimal .
+:brand-hp-elitedesk-800-g10-tower-4 :caracteristique_Processeur "Intel Core i7"^^xsd:string .
+:brand-hp-elitedesk-800-g10-tower-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-hp-elitedesk-800-g10-tower-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-hp-elitedesk-800-g10-tower-4 :caracteristique_Format "Tour"^^xsd:string .
+:brand-hp-omen-40l-gt21-5 :nom "HP OMEN 40L GT21"^^xsd:string .
+:brand-hp-omen-40l-gt21-5 :aPrix "168000"^^xsd:decimal .
+:brand-hp-omen-40l-gt21-5 :aStock "9"^^xsd:integer .
+:brand-hp-omen-40l-gt21-5 :aNote "4.8"^^xsd:decimal .
+:brand-hp-omen-40l-gt21-5 :caracteristique_Processeur "Intel Core i7"^^xsd:string .
+:brand-hp-omen-40l-gt21-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-hp-omen-40l-gt21-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-hp-omen-40l-gt21-5 :caracteristique_Format "Tour"^^xsd:string .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :nom "Lenovo ThinkCentre M70s Gen 4"^^xsd:string .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :aPrix "82500"^^xsd:decimal .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :aStock "16"^^xsd:integer .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :aNote "4"^^xsd:decimal .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :caracteristique_Processeur "Intel Core i3"^^xsd:string .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-lenovo-thinkcentre-m70s-gen-4-1 :caracteristique_Format "Mini"^^xsd:string .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :nom "Lenovo ThinkCentre M80s Gen 4"^^xsd:string .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :aPrix "102000"^^xsd:decimal .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :aStock "23"^^xsd:integer .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :aNote "4.7"^^xsd:decimal .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :caracteristique_Processeur "Intel Core i5"^^xsd:string .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-lenovo-thinkcentre-m80s-gen-4-2 :caracteristique_Format "SFF"^^xsd:string .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :nom "Lenovo ThinkCentre M90s Gen 4"^^xsd:string .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :aPrix "123000"^^xsd:decimal .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :aStock "30"^^xsd:integer .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :aNote "3.9"^^xsd:decimal .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :caracteristique_Processeur "Intel Core i5"^^xsd:string .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-lenovo-thinkcentre-m90s-gen-4-3 :caracteristique_Format "SFF"^^xsd:string .
+:brand-lenovo-thinkstation-p3-tower-4 :nom "Lenovo ThinkStation P3 Tower"^^xsd:string .
+:brand-lenovo-thinkstation-p3-tower-4 :aPrix "144000"^^xsd:decimal .
+:brand-lenovo-thinkstation-p3-tower-4 :aStock "37"^^xsd:integer .
+:brand-lenovo-thinkstation-p3-tower-4 :aNote "4.6"^^xsd:decimal .
+:brand-lenovo-thinkstation-p3-tower-4 :caracteristique_Processeur "Intel Core i7"^^xsd:string .
+:brand-lenovo-thinkstation-p3-tower-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-lenovo-thinkstation-p3-tower-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-lenovo-thinkstation-p3-tower-4 :caracteristique_Format "Tour"^^xsd:string .
+:brand-lenovo-legion-tower-5-gen-8-5 :nom "Lenovo Legion Tower 5 Gen 8"^^xsd:string .
+:brand-lenovo-legion-tower-5-gen-8-5 :aPrix "168000"^^xsd:decimal .
+:brand-lenovo-legion-tower-5-gen-8-5 :aStock "44"^^xsd:integer .
+:brand-lenovo-legion-tower-5-gen-8-5 :aNote "3.8"^^xsd:decimal .
+:brand-lenovo-legion-tower-5-gen-8-5 :caracteristique_Processeur "Intel Core i7"^^xsd:string .
+:brand-lenovo-legion-tower-5-gen-8-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-lenovo-legion-tower-5-gen-8-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-lenovo-legion-tower-5-gen-8-5 :caracteristique_Format "Tour"^^xsd:string .
+:brand-asus-expertcenter-d7-sff-d700-1 :nom "Asus ExpertCenter D7 SFF D700"^^xsd:string .
+:brand-asus-expertcenter-d7-sff-d700-1 :aPrix "82500"^^xsd:decimal .
+:brand-asus-expertcenter-d7-sff-d700-1 :aStock "8"^^xsd:integer .
+:brand-asus-expertcenter-d7-sff-d700-1 :aNote "4.5"^^xsd:decimal .
+:brand-asus-expertcenter-d7-sff-d700-1 :caracteristique_Processeur "Intel Core i3"^^xsd:string .
+:brand-asus-expertcenter-d7-sff-d700-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-asus-expertcenter-d7-sff-d700-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-asus-expertcenter-d7-sff-d700-1 :caracteristique_Format "Mini"^^xsd:string .
+:brand-asus-expertcenter-d5-sff-d500-2 :nom "Asus ExpertCenter D5 SFF D500"^^xsd:string .
+:brand-asus-expertcenter-d5-sff-d500-2 :aPrix "102000"^^xsd:decimal .
+:brand-asus-expertcenter-d5-sff-d500-2 :aStock "15"^^xsd:integer .
+:brand-asus-expertcenter-d5-sff-d500-2 :aNote "3.7"^^xsd:decimal .
+:brand-asus-expertcenter-d5-sff-d500-2 :caracteristique_Processeur "Intel Core i5"^^xsd:string .
+:brand-asus-expertcenter-d5-sff-d500-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-asus-expertcenter-d5-sff-d500-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-asus-expertcenter-d5-sff-d500-2 :caracteristique_Format "SFF"^^xsd:string .
+:brand-asus-expertcenter-pn64-mini-pc-3 :nom "Asus ExpertCenter PN64 Mini PC"^^xsd:string .
+:brand-asus-expertcenter-pn64-mini-pc-3 :aPrix "123000"^^xsd:decimal .
+:brand-asus-expertcenter-pn64-mini-pc-3 :aStock "22"^^xsd:integer .
+:brand-asus-expertcenter-pn64-mini-pc-3 :aNote "4.4"^^xsd:decimal .
+:brand-asus-expertcenter-pn64-mini-pc-3 :caracteristique_Processeur "Intel Core i5"^^xsd:string .
+:brand-asus-expertcenter-pn64-mini-pc-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-asus-expertcenter-pn64-mini-pc-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-asus-expertcenter-pn64-mini-pc-3 :caracteristique_Format "SFF"^^xsd:string .
+:brand-asus-rog-g22ch-4 :nom "Asus ROG G22CH"^^xsd:string .
+:brand-asus-rog-g22ch-4 :aPrix "144000"^^xsd:decimal .
+:brand-asus-rog-g22ch-4 :aStock "29"^^xsd:integer .
+:brand-asus-rog-g22ch-4 :aNote "3.6"^^xsd:decimal .
+:brand-asus-rog-g22ch-4 :caracteristique_Processeur "Intel Core i7"^^xsd:string .
+:brand-asus-rog-g22ch-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-asus-rog-g22ch-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-asus-rog-g22ch-4 :caracteristique_Format "Tour"^^xsd:string .
+:brand-asus-rog-strix-g16ch-5 :nom "Asus ROG Strix G16CH"^^xsd:string .
+:brand-asus-rog-strix-g16ch-5 :aPrix "168000"^^xsd:decimal .
+:brand-asus-rog-strix-g16ch-5 :aStock "3"^^xsd:integer .
+:brand-asus-rog-strix-g16ch-5 :aNote "4.3"^^xsd:decimal .
+:brand-asus-rog-strix-g16ch-5 :caracteristique_Processeur "Intel Core i7"^^xsd:string .
+:brand-asus-rog-strix-g16ch-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-asus-rog-strix-g16ch-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-asus-rog-strix-g16ch-5 :caracteristique_Format "Tour"^^xsd:string .
+:brand-apple-iphone-13-1 :nom "Apple iPhone 13"^^xsd:string .
+:brand-apple-iphone-13-1 :aPrix "41300"^^xsd:decimal .
+:brand-apple-iphone-13-1 :aStock "43"^^xsd:integer .
+:brand-apple-iphone-13-1 :aNote "3.5"^^xsd:decimal .
+:brand-apple-iphone-13-1 :caracteristique__cran "6.1″"^^xsd:string .
+:brand-apple-iphone-13-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-apple-iphone-13-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-apple-iphone-13-1 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-apple-iphone-14-2 :nom "Apple iPhone 14"^^xsd:string .
+:brand-apple-iphone-14-2 :aPrix "51000"^^xsd:decimal .
+:brand-apple-iphone-14-2 :aStock "7"^^xsd:integer .
+:brand-apple-iphone-14-2 :aNote "4.2"^^xsd:decimal .
+:brand-apple-iphone-14-2 :caracteristique__cran "6.4″"^^xsd:string .
+:brand-apple-iphone-14-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-apple-iphone-14-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-apple-iphone-14-2 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-apple-iphone-15-3 :nom "Apple iPhone 15"^^xsd:string .
+:brand-apple-iphone-15-3 :aPrix "61500"^^xsd:decimal .
+:brand-apple-iphone-15-3 :aStock "14"^^xsd:integer .
+:brand-apple-iphone-15-3 :aNote "4.9"^^xsd:decimal .
+:brand-apple-iphone-15-3 :caracteristique__cran "6.5″"^^xsd:string .
+:brand-apple-iphone-15-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-apple-iphone-15-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-apple-iphone-15-3 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-apple-iphone-15-plus-4 :nom "Apple iPhone 15 Plus"^^xsd:string .
+:brand-apple-iphone-15-plus-4 :aPrix "72000"^^xsd:decimal .
+:brand-apple-iphone-15-plus-4 :aStock "21"^^xsd:integer .
+:brand-apple-iphone-15-plus-4 :aNote "4.1"^^xsd:decimal .
+:brand-apple-iphone-15-plus-4 :caracteristique__cran "6.7″"^^xsd:string .
+:brand-apple-iphone-15-plus-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-apple-iphone-15-plus-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-apple-iphone-15-plus-4 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-apple-iphone-16-5 :nom "Apple iPhone 16"^^xsd:string .
+:brand-apple-iphone-16-5 :aPrix "84000"^^xsd:decimal .
+:brand-apple-iphone-16-5 :aStock "28"^^xsd:integer .
+:brand-apple-iphone-16-5 :aNote "4.8"^^xsd:decimal .
+:brand-apple-iphone-16-5 :caracteristique__cran "6.8″"^^xsd:string .
+:brand-apple-iphone-16-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-apple-iphone-16-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-apple-iphone-16-5 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-samsung-galaxy-s23-1 :nom "Samsung Galaxy S23"^^xsd:string .
+:brand-samsung-galaxy-s23-1 :aPrix "41300"^^xsd:decimal .
+:brand-samsung-galaxy-s23-1 :aStock "35"^^xsd:integer .
+:brand-samsung-galaxy-s23-1 :aNote "4"^^xsd:decimal .
+:brand-samsung-galaxy-s23-1 :caracteristique__cran "6.1″"^^xsd:string .
+:brand-samsung-galaxy-s23-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-samsung-galaxy-s23-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-samsung-galaxy-s23-1 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-samsung-galaxy-s23-ultra-2 :nom "Samsung Galaxy S23 Ultra"^^xsd:string .
+:brand-samsung-galaxy-s23-ultra-2 :aPrix "51000"^^xsd:decimal .
+:brand-samsung-galaxy-s23-ultra-2 :aStock "42"^^xsd:integer .
+:brand-samsung-galaxy-s23-ultra-2 :aNote "4.7"^^xsd:decimal .
+:brand-samsung-galaxy-s23-ultra-2 :caracteristique__cran "6.4″"^^xsd:string .
+:brand-samsung-galaxy-s23-ultra-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-samsung-galaxy-s23-ultra-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-samsung-galaxy-s23-ultra-2 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-samsung-galaxy-s24-3 :nom "Samsung Galaxy S24"^^xsd:string .
+:brand-samsung-galaxy-s24-3 :aPrix "61500"^^xsd:decimal .
+:brand-samsung-galaxy-s24-3 :aStock "6"^^xsd:integer .
+:brand-samsung-galaxy-s24-3 :aNote "3.9"^^xsd:decimal .
+:brand-samsung-galaxy-s24-3 :caracteristique__cran "6.5″"^^xsd:string .
+:brand-samsung-galaxy-s24-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-samsung-galaxy-s24-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-samsung-galaxy-s24-3 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-samsung-galaxy-s24-4 :nom "Samsung Galaxy S24+"^^xsd:string .
+:brand-samsung-galaxy-s24-4 :aPrix "72000"^^xsd:decimal .
+:brand-samsung-galaxy-s24-4 :aStock "13"^^xsd:integer .
+:brand-samsung-galaxy-s24-4 :aNote "4.6"^^xsd:decimal .
+:brand-samsung-galaxy-s24-4 :caracteristique__cran "6.7″"^^xsd:string .
+:brand-samsung-galaxy-s24-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-samsung-galaxy-s24-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-samsung-galaxy-s24-4 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-samsung-galaxy-s24-ultra-5 :nom "Samsung Galaxy S24 Ultra"^^xsd:string .
+:brand-samsung-galaxy-s24-ultra-5 :aPrix "84000"^^xsd:decimal .
+:brand-samsung-galaxy-s24-ultra-5 :aStock "20"^^xsd:integer .
+:brand-samsung-galaxy-s24-ultra-5 :aNote "3.8"^^xsd:decimal .
+:brand-samsung-galaxy-s24-ultra-5 :caracteristique__cran "6.8″"^^xsd:string .
+:brand-samsung-galaxy-s24-ultra-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-samsung-galaxy-s24-ultra-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-samsung-galaxy-s24-ultra-5 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-1 :nom "Xiaomi Xiaomi 13T"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-1 :aPrix "41300"^^xsd:decimal .
+:brand-xiaomi-xiaomi-13t-1 :aStock "27"^^xsd:integer .
+:brand-xiaomi-xiaomi-13t-1 :aNote "4.5"^^xsd:decimal .
+:brand-xiaomi-xiaomi-13t-1 :caracteristique__cran "6.1″"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-1 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-pro-2 :nom "Xiaomi Xiaomi 13T Pro"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-pro-2 :aPrix "51000"^^xsd:decimal .
+:brand-xiaomi-xiaomi-13t-pro-2 :aStock "34"^^xsd:integer .
+:brand-xiaomi-xiaomi-13t-pro-2 :aNote "3.7"^^xsd:decimal .
+:brand-xiaomi-xiaomi-13t-pro-2 :caracteristique__cran "6.4″"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-pro-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-pro-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-xiaomi-xiaomi-13t-pro-2 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-xiaomi-xiaomi-14-3 :nom "Xiaomi Xiaomi 14"^^xsd:string .
+:brand-xiaomi-xiaomi-14-3 :aPrix "61500"^^xsd:decimal .
+:brand-xiaomi-xiaomi-14-3 :aStock "41"^^xsd:integer .
+:brand-xiaomi-xiaomi-14-3 :aNote "4.4"^^xsd:decimal .
+:brand-xiaomi-xiaomi-14-3 :caracteristique__cran "6.5″"^^xsd:string .
+:brand-xiaomi-xiaomi-14-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-xiaomi-xiaomi-14-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-xiaomi-xiaomi-14-3 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-xiaomi-xiaomi-14-ultra-4 :nom "Xiaomi Xiaomi 14 Ultra"^^xsd:string .
+:brand-xiaomi-xiaomi-14-ultra-4 :aPrix "72000"^^xsd:decimal .
+:brand-xiaomi-xiaomi-14-ultra-4 :aStock "5"^^xsd:integer .
+:brand-xiaomi-xiaomi-14-ultra-4 :aNote "3.6"^^xsd:decimal .
+:brand-xiaomi-xiaomi-14-ultra-4 :caracteristique__cran "6.7″"^^xsd:string .
+:brand-xiaomi-xiaomi-14-ultra-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-xiaomi-xiaomi-14-ultra-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-xiaomi-xiaomi-14-ultra-4 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :nom "Xiaomi Redmi Note 13 Pro 5G"^^xsd:string .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :aPrix "84000"^^xsd:decimal .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :aStock "12"^^xsd:integer .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :aNote "4.3"^^xsd:decimal .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :caracteristique__cran "6.8″"^^xsd:string .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-xiaomi-redmi-note-13-pro-5g-5 :caracteristique_R_seau "5G"^^xsd:string .
+:brand-apple-ipad-10th-generation-1 :nom "Apple iPad (10th generation)"^^xsd:string .
+:brand-apple-ipad-10th-generation-1 :aPrix "35800"^^xsd:decimal .
+:brand-apple-ipad-10th-generation-1 :aStock "19"^^xsd:integer .
+:brand-apple-ipad-10th-generation-1 :aNote "3.5"^^xsd:decimal .
+:brand-apple-ipad-10th-generation-1 :caracteristique__cran "8.3″"^^xsd:string .
+:brand-apple-ipad-10th-generation-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-apple-ipad-10th-generation-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-apple-ipad-10th-generation-1 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-apple-ipad-mini-6th-generation-2 :nom "Apple iPad mini (6th generation)"^^xsd:string .
+:brand-apple-ipad-mini-6th-generation-2 :aPrix "44200"^^xsd:decimal .
+:brand-apple-ipad-mini-6th-generation-2 :aStock "26"^^xsd:integer .
+:brand-apple-ipad-mini-6th-generation-2 :aNote "4.2"^^xsd:decimal .
+:brand-apple-ipad-mini-6th-generation-2 :caracteristique__cran "10.9″"^^xsd:string .
+:brand-apple-ipad-mini-6th-generation-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-apple-ipad-mini-6th-generation-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-apple-ipad-mini-6th-generation-2 :caracteristique_Connectivit_ "Wi-Fi"^^xsd:string .
+:brand-apple-ipad-air-11-inch-m2-3 :nom "Apple iPad Air 11-inch M2"^^xsd:string .
+:brand-apple-ipad-air-11-inch-m2-3 :aPrix "53300"^^xsd:decimal .
+:brand-apple-ipad-air-11-inch-m2-3 :aStock "33"^^xsd:integer .
+:brand-apple-ipad-air-11-inch-m2-3 :aNote "4.9"^^xsd:decimal .
+:brand-apple-ipad-air-11-inch-m2-3 :caracteristique__cran "11″"^^xsd:string .
+:brand-apple-ipad-air-11-inch-m2-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-apple-ipad-air-11-inch-m2-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-apple-ipad-air-11-inch-m2-3 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-apple-ipad-air-13-inch-m2-4 :nom "Apple iPad Air 13-inch M2"^^xsd:string .
+:brand-apple-ipad-air-13-inch-m2-4 :aPrix "62400"^^xsd:decimal .
+:brand-apple-ipad-air-13-inch-m2-4 :aStock "40"^^xsd:integer .
+:brand-apple-ipad-air-13-inch-m2-4 :aNote "4.1"^^xsd:decimal .
+:brand-apple-ipad-air-13-inch-m2-4 :caracteristique__cran "11.5″"^^xsd:string .
+:brand-apple-ipad-air-13-inch-m2-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-apple-ipad-air-13-inch-m2-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-apple-ipad-air-13-inch-m2-4 :caracteristique_Connectivit_ "Wi-Fi"^^xsd:string .
+:brand-apple-ipad-pro-11-inch-m4-5 :nom "Apple iPad Pro 11-inch M4"^^xsd:string .
+:brand-apple-ipad-pro-11-inch-m4-5 :aPrix "72800"^^xsd:decimal .
+:brand-apple-ipad-pro-11-inch-m4-5 :aStock "47"^^xsd:integer .
+:brand-apple-ipad-pro-11-inch-m4-5 :aNote "4.8"^^xsd:decimal .
+:brand-apple-ipad-pro-11-inch-m4-5 :caracteristique__cran "12.4″"^^xsd:string .
+:brand-apple-ipad-pro-11-inch-m4-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-apple-ipad-pro-11-inch-m4-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-apple-ipad-pro-11-inch-m4-5 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-1 :nom "Samsung Galaxy Tab S9"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-1 :aPrix "35800"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-1 :aStock "11"^^xsd:integer .
+:brand-samsung-galaxy-tab-s9-1 :aNote "4"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-1 :caracteristique__cran "8.3″"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-1 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-2 :nom "Samsung Galaxy Tab S9+"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-2 :aPrix "44200"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-2 :aStock "18"^^xsd:integer .
+:brand-samsung-galaxy-tab-s9-2 :aNote "4.7"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-2 :caracteristique__cran "10.9″"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-2 :caracteristique_Connectivit_ "Wi-Fi"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-ultra-3 :nom "Samsung Galaxy Tab S9 Ultra"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-ultra-3 :aPrix "53300"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-ultra-3 :aStock "25"^^xsd:integer .
+:brand-samsung-galaxy-tab-s9-ultra-3 :aNote "3.9"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-ultra-3 :caracteristique__cran "11″"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-ultra-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-ultra-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-ultra-3 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-fe-4 :nom "Samsung Galaxy Tab S9 FE"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-fe-4 :aPrix "62400"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-fe-4 :aStock "32"^^xsd:integer .
+:brand-samsung-galaxy-tab-s9-fe-4 :aNote "4.6"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s9-fe-4 :caracteristique__cran "11.5″"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-fe-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-fe-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-samsung-galaxy-tab-s9-fe-4 :caracteristique_Connectivit_ "Wi-Fi"^^xsd:string .
+:brand-samsung-galaxy-tab-s10-5 :nom "Samsung Galaxy Tab S10+"^^xsd:string .
+:brand-samsung-galaxy-tab-s10-5 :aPrix "72800"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s10-5 :aStock "39"^^xsd:integer .
+:brand-samsung-galaxy-tab-s10-5 :aNote "3.8"^^xsd:decimal .
+:brand-samsung-galaxy-tab-s10-5 :caracteristique__cran "12.4″"^^xsd:string .
+:brand-samsung-galaxy-tab-s10-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-samsung-galaxy-tab-s10-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-samsung-galaxy-tab-s10-5 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-lenovo-tab-p12-1 :nom "Lenovo Tab P12"^^xsd:string .
+:brand-lenovo-tab-p12-1 :aPrix "35800"^^xsd:decimal .
+:brand-lenovo-tab-p12-1 :aStock "46"^^xsd:integer .
+:brand-lenovo-tab-p12-1 :aNote "4.5"^^xsd:decimal .
+:brand-lenovo-tab-p12-1 :caracteristique__cran "8.3″"^^xsd:string .
+:brand-lenovo-tab-p12-1 :caracteristique_RAM "8 Go"^^xsd:string .
+:brand-lenovo-tab-p12-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-lenovo-tab-p12-1 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-lenovo-tab-m11-2 :nom "Lenovo Tab M11"^^xsd:string .
+:brand-lenovo-tab-m11-2 :aPrix "44200"^^xsd:decimal .
+:brand-lenovo-tab-m11-2 :aStock "10"^^xsd:integer .
+:brand-lenovo-tab-m11-2 :aNote "3.7"^^xsd:decimal .
+:brand-lenovo-tab-m11-2 :caracteristique__cran "10.9″"^^xsd:string .
+:brand-lenovo-tab-m11-2 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-lenovo-tab-m11-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-lenovo-tab-m11-2 :caracteristique_Connectivit_ "Wi-Fi"^^xsd:string .
+:brand-lenovo-tab-plus-3 :nom "Lenovo Tab Plus"^^xsd:string .
+:brand-lenovo-tab-plus-3 :aPrix "53300"^^xsd:decimal .
+:brand-lenovo-tab-plus-3 :aStock "17"^^xsd:integer .
+:brand-lenovo-tab-plus-3 :aNote "4.4"^^xsd:decimal .
+:brand-lenovo-tab-plus-3 :caracteristique__cran "11″"^^xsd:string .
+:brand-lenovo-tab-plus-3 :caracteristique_RAM "16 Go"^^xsd:string .
+:brand-lenovo-tab-plus-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-lenovo-tab-plus-3 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-lenovo-legion-tab-y700-2023-4 :nom "Lenovo Legion Tab (Y700 2023)"^^xsd:string .
+:brand-lenovo-legion-tab-y700-2023-4 :aPrix "62400"^^xsd:decimal .
+:brand-lenovo-legion-tab-y700-2023-4 :aStock "2"^^xsd:integer .
+:brand-lenovo-legion-tab-y700-2023-4 :aNote "3.6"^^xsd:decimal .
+:brand-lenovo-legion-tab-y700-2023-4 :caracteristique__cran "11.5″"^^xsd:string .
+:brand-lenovo-legion-tab-y700-2023-4 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-lenovo-legion-tab-y700-2023-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-lenovo-legion-tab-y700-2023-4 :caracteristique_Connectivit_ "Wi-Fi"^^xsd:string .
+:brand-lenovo-tab-p11-pro-gen-2-5 :nom "Lenovo Tab P11 Pro Gen 2"^^xsd:string .
+:brand-lenovo-tab-p11-pro-gen-2-5 :aPrix "72800"^^xsd:decimal .
+:brand-lenovo-tab-p11-pro-gen-2-5 :aStock "31"^^xsd:integer .
+:brand-lenovo-tab-p11-pro-gen-2-5 :aNote "4.3"^^xsd:decimal .
+:brand-lenovo-tab-p11-pro-gen-2-5 :caracteristique__cran "12.4″"^^xsd:string .
+:brand-lenovo-tab-p11-pro-gen-2-5 :caracteristique_RAM "32 Go"^^xsd:string .
+:brand-lenovo-tab-p11-pro-gen-2-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-lenovo-tab-p11-pro-gen-2-5 :caracteristique_Connectivit_ "Wi-Fi / 5G"^^xsd:string .
+:brand-apple-airpods-3rd-generation-1 :nom "Apple AirPods (3rd generation)"^^xsd:string .
+:brand-apple-airpods-3rd-generation-1 :aPrix "6600"^^xsd:decimal .
+:brand-apple-airpods-3rd-generation-1 :aStock "38"^^xsd:integer .
+:brand-apple-airpods-3rd-generation-1 :aNote "3.5"^^xsd:decimal .
+:brand-apple-airpods-3rd-generation-1 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-apple-airpods-3rd-generation-1 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-apple-airpods-3rd-generation-1 :caracteristique_Autonomie "5 h (écouteurs)"^^xsd:string .
+:brand-apple-airpods-3rd-generation-1 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-apple-airpods-4th-generation-2 :nom "Apple AirPods (4th generation)"^^xsd:string .
+:brand-apple-airpods-4th-generation-2 :aPrix "8200"^^xsd:decimal .
+:brand-apple-airpods-4th-generation-2 :aStock "45"^^xsd:integer .
+:brand-apple-airpods-4th-generation-2 :aNote "4.2"^^xsd:decimal .
+:brand-apple-airpods-4th-generation-2 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-apple-airpods-4th-generation-2 :caracteristique_R_ductionDeBruit "Active"^^xsd:string .
+:brand-apple-airpods-4th-generation-2 :caracteristique_Autonomie "6 h (écouteurs)"^^xsd:string .
+:brand-apple-airpods-4th-generation-2 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :nom "Apple AirPods 4 with Active Noise Cancellation"^^xsd:string .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :aPrix "9800"^^xsd:decimal .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :aStock "9"^^xsd:integer .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :aNote "4.9"^^xsd:decimal .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :caracteristique_Autonomie "7 h (écouteurs)"^^xsd:string .
+:brand-apple-airpods-4-with-active-noise-cancellation-3 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :nom "Apple AirPods Pro (2nd generation) USB-C"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :aPrix "11500"^^xsd:decimal .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :aStock "16"^^xsd:integer .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :aNote "4.1"^^xsd:decimal .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :caracteristique_R_ductionDeBruit "Active"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :caracteristique_Autonomie "8 h (écouteurs)"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-usb-c-4 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :nom "Apple AirPods Pro (2nd generation) Lightning"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :aPrix "13400"^^xsd:decimal .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :aStock "23"^^xsd:integer .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :aNote "4.8"^^xsd:decimal .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :caracteristique_Autonomie "9 h (écouteurs)"^^xsd:string .
+:brand-apple-airpods-pro-2nd-generation-lightning-5 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-samsung-galaxy-buds2-pro-1 :nom "Samsung Galaxy Buds2 Pro"^^xsd:string .
+:brand-samsung-galaxy-buds2-pro-1 :aPrix "6600"^^xsd:decimal .
+:brand-samsung-galaxy-buds2-pro-1 :aStock "30"^^xsd:integer .
+:brand-samsung-galaxy-buds2-pro-1 :aNote "4"^^xsd:decimal .
+:brand-samsung-galaxy-buds2-pro-1 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-samsung-galaxy-buds2-pro-1 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-samsung-galaxy-buds2-pro-1 :caracteristique_Autonomie "5 h (écouteurs)"^^xsd:string .
+:brand-samsung-galaxy-buds2-pro-1 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-samsung-galaxy-buds-fe-2 :nom "Samsung Galaxy Buds FE"^^xsd:string .
+:brand-samsung-galaxy-buds-fe-2 :aPrix "8200"^^xsd:decimal .
+:brand-samsung-galaxy-buds-fe-2 :aStock "37"^^xsd:integer .
+:brand-samsung-galaxy-buds-fe-2 :aNote "4.7"^^xsd:decimal .
+:brand-samsung-galaxy-buds-fe-2 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-samsung-galaxy-buds-fe-2 :caracteristique_R_ductionDeBruit "Active"^^xsd:string .
+:brand-samsung-galaxy-buds-fe-2 :caracteristique_Autonomie "6 h (écouteurs)"^^xsd:string .
+:brand-samsung-galaxy-buds-fe-2 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-samsung-galaxy-buds3-3 :nom "Samsung Galaxy Buds3"^^xsd:string .
+:brand-samsung-galaxy-buds3-3 :aPrix "9800"^^xsd:decimal .
+:brand-samsung-galaxy-buds3-3 :aStock "44"^^xsd:integer .
+:brand-samsung-galaxy-buds3-3 :aNote "3.9"^^xsd:decimal .
+:brand-samsung-galaxy-buds3-3 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-samsung-galaxy-buds3-3 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-samsung-galaxy-buds3-3 :caracteristique_Autonomie "7 h (écouteurs)"^^xsd:string .
+:brand-samsung-galaxy-buds3-3 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-samsung-galaxy-buds3-pro-4 :nom "Samsung Galaxy Buds3 Pro"^^xsd:string .
+:brand-samsung-galaxy-buds3-pro-4 :aPrix "11500"^^xsd:decimal .
+:brand-samsung-galaxy-buds3-pro-4 :aStock "8"^^xsd:integer .
+:brand-samsung-galaxy-buds3-pro-4 :aNote "4.6"^^xsd:decimal .
+:brand-samsung-galaxy-buds3-pro-4 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-samsung-galaxy-buds3-pro-4 :caracteristique_R_ductionDeBruit "Active"^^xsd:string .
+:brand-samsung-galaxy-buds3-pro-4 :caracteristique_Autonomie "8 h (écouteurs)"^^xsd:string .
+:brand-samsung-galaxy-buds3-pro-4 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-samsung-galaxy-buds-live-5 :nom "Samsung Galaxy Buds Live"^^xsd:string .
+:brand-samsung-galaxy-buds-live-5 :aPrix "13400"^^xsd:decimal .
+:brand-samsung-galaxy-buds-live-5 :aStock "15"^^xsd:integer .
+:brand-samsung-galaxy-buds-live-5 :aNote "3.8"^^xsd:decimal .
+:brand-samsung-galaxy-buds-live-5 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-samsung-galaxy-buds-live-5 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-samsung-galaxy-buds-live-5 :caracteristique_Autonomie "9 h (écouteurs)"^^xsd:string .
+:brand-samsung-galaxy-buds-live-5 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-sony-wf-1000xm5-1 :nom "Sony WF-1000XM5"^^xsd:string .
+:brand-sony-wf-1000xm5-1 :aPrix "6600"^^xsd:decimal .
+:brand-sony-wf-1000xm5-1 :aStock "22"^^xsd:integer .
+:brand-sony-wf-1000xm5-1 :aNote "4.5"^^xsd:decimal .
+:brand-sony-wf-1000xm5-1 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-sony-wf-1000xm5-1 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-sony-wf-1000xm5-1 :caracteristique_Autonomie "5 h (écouteurs)"^^xsd:string .
+:brand-sony-wf-1000xm5-1 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-sony-wf-1000xm4-2 :nom "Sony WF-1000XM4"^^xsd:string .
+:brand-sony-wf-1000xm4-2 :aPrix "8200"^^xsd:decimal .
+:brand-sony-wf-1000xm4-2 :aStock "29"^^xsd:integer .
+:brand-sony-wf-1000xm4-2 :aNote "3.7"^^xsd:decimal .
+:brand-sony-wf-1000xm4-2 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-sony-wf-1000xm4-2 :caracteristique_R_ductionDeBruit "Active"^^xsd:string .
+:brand-sony-wf-1000xm4-2 :caracteristique_Autonomie "6 h (écouteurs)"^^xsd:string .
+:brand-sony-wf-1000xm4-2 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-sony-wf-c700n-3 :nom "Sony WF-C700N"^^xsd:string .
+:brand-sony-wf-c700n-3 :aPrix "9800"^^xsd:decimal .
+:brand-sony-wf-c700n-3 :aStock "36"^^xsd:integer .
+:brand-sony-wf-c700n-3 :aNote "4.4"^^xsd:decimal .
+:brand-sony-wf-c700n-3 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-sony-wf-c700n-3 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-sony-wf-c700n-3 :caracteristique_Autonomie "7 h (écouteurs)"^^xsd:string .
+:brand-sony-wf-c700n-3 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-sony-wf-c510-4 :nom "Sony WF-C510"^^xsd:string .
+:brand-sony-wf-c510-4 :aPrix "11500"^^xsd:decimal .
+:brand-sony-wf-c510-4 :aStock "43"^^xsd:integer .
+:brand-sony-wf-c510-4 :aNote "3.6"^^xsd:decimal .
+:brand-sony-wf-c510-4 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-sony-wf-c510-4 :caracteristique_R_ductionDeBruit "Active"^^xsd:string .
+:brand-sony-wf-c510-4 :caracteristique_Autonomie "8 h (écouteurs)"^^xsd:string .
+:brand-sony-wf-c510-4 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-sony-linkbuds-s-5 :nom "Sony LinkBuds S"^^xsd:string .
+:brand-sony-linkbuds-s-5 :aPrix "13400"^^xsd:decimal .
+:brand-sony-linkbuds-s-5 :aStock "7"^^xsd:integer .
+:brand-sony-linkbuds-s-5 :aNote "4.3"^^xsd:decimal .
+:brand-sony-linkbuds-s-5 :caracteristique_Type "Écouteurs true wireless"^^xsd:string .
+:brand-sony-linkbuds-s-5 :caracteristique_R_ductionDeBruit "Selon modèle"^^xsd:string .
+:brand-sony-linkbuds-s-5 :caracteristique_Autonomie "9 h (écouteurs)"^^xsd:string .
+:brand-sony-linkbuds-s-5 :caracteristique_Connexion "Bluetooth"^^xsd:string .
+:brand-sony-playstation-5-disc-edition-1 :nom "Sony PlayStation 5 Disc Edition"^^xsd:string .
+:brand-sony-playstation-5-disc-edition-1 :aPrix "33000"^^xsd:decimal .
+:brand-sony-playstation-5-disc-edition-1 :aStock "14"^^xsd:integer .
+:brand-sony-playstation-5-disc-edition-1 :aNote "3.5"^^xsd:decimal .
+:brand-sony-playstation-5-disc-edition-1 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-sony-playstation-5-disc-edition-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-sony-playstation-5-disc-edition-1 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-sony-playstation-5-disc-edition-1 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-sony-playstation-5-digital-edition-2 :nom "Sony PlayStation 5 Digital Edition"^^xsd:string .
+:brand-sony-playstation-5-digital-edition-2 :aPrix "40800"^^xsd:decimal .
+:brand-sony-playstation-5-digital-edition-2 :aStock "21"^^xsd:integer .
+:brand-sony-playstation-5-digital-edition-2 :aNote "4.2"^^xsd:decimal .
+:brand-sony-playstation-5-digital-edition-2 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-sony-playstation-5-digital-edition-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-sony-playstation-5-digital-edition-2 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-sony-playstation-5-digital-edition-2 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-sony-playstation-5-pro-3 :nom "Sony PlayStation 5 Pro"^^xsd:string .
+:brand-sony-playstation-5-pro-3 :aPrix "49200"^^xsd:decimal .
+:brand-sony-playstation-5-pro-3 :aStock "28"^^xsd:integer .
+:brand-sony-playstation-5-pro-3 :aNote "4.9"^^xsd:decimal .
+:brand-sony-playstation-5-pro-3 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-sony-playstation-5-pro-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-sony-playstation-5-pro-3 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-sony-playstation-5-pro-3 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-sony-playstation-4-slim-1tb-4 :nom "Sony PlayStation 4 Slim 1TB"^^xsd:string .
+:brand-sony-playstation-4-slim-1tb-4 :aPrix "57600"^^xsd:decimal .
+:brand-sony-playstation-4-slim-1tb-4 :aStock "35"^^xsd:integer .
+:brand-sony-playstation-4-slim-1tb-4 :aNote "4.1"^^xsd:decimal .
+:brand-sony-playstation-4-slim-1tb-4 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-sony-playstation-4-slim-1tb-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-sony-playstation-4-slim-1tb-4 :caracteristique_R_solution "Jusqu’à 4K"^^xsd:string .
+:brand-sony-playstation-4-slim-1tb-4 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-sony-playstation-4-pro-1tb-5 :nom "Sony PlayStation 4 Pro 1TB"^^xsd:string .
+:brand-sony-playstation-4-pro-1tb-5 :aPrix "67200"^^xsd:decimal .
+:brand-sony-playstation-4-pro-1tb-5 :aStock "42"^^xsd:integer .
+:brand-sony-playstation-4-pro-1tb-5 :aNote "4.8"^^xsd:decimal .
+:brand-sony-playstation-4-pro-1tb-5 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-sony-playstation-4-pro-1tb-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-sony-playstation-4-pro-1tb-5 :caracteristique_R_solution "Jusqu’à 4K"^^xsd:string .
+:brand-sony-playstation-4-pro-1tb-5 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-microsoft-xbox-series-x-1tb-1 :nom "Microsoft Xbox Series X 1TB"^^xsd:string .
+:brand-microsoft-xbox-series-x-1tb-1 :aPrix "33000"^^xsd:decimal .
+:brand-microsoft-xbox-series-x-1tb-1 :aStock "6"^^xsd:integer .
+:brand-microsoft-xbox-series-x-1tb-1 :aNote "4"^^xsd:decimal .
+:brand-microsoft-xbox-series-x-1tb-1 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-microsoft-xbox-series-x-1tb-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-microsoft-xbox-series-x-1tb-1 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-microsoft-xbox-series-x-1tb-1 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :nom "Microsoft Xbox Series X 2TB Galaxy Black Special Edition"^^xsd:string .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :aPrix "40800"^^xsd:decimal .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :aStock "13"^^xsd:integer .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :aNote "4.7"^^xsd:decimal .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-microsoft-xbox-series-x-2tb-galaxy-black-special-edition-2 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :nom "Microsoft Xbox Series S 1TB Carbon Black"^^xsd:string .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :aPrix "49200"^^xsd:decimal .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :aStock "20"^^xsd:integer .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :aNote "3.9"^^xsd:decimal .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-microsoft-xbox-series-s-1tb-carbon-black-3 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-microsoft-xbox-one-x-1tb-4 :nom "Microsoft Xbox One X 1TB"^^xsd:string .
+:brand-microsoft-xbox-one-x-1tb-4 :aPrix "57600"^^xsd:decimal .
+:brand-microsoft-xbox-one-x-1tb-4 :aStock "27"^^xsd:integer .
+:brand-microsoft-xbox-one-x-1tb-4 :aNote "4.6"^^xsd:decimal .
+:brand-microsoft-xbox-one-x-1tb-4 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-microsoft-xbox-one-x-1tb-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-microsoft-xbox-one-x-1tb-4 :caracteristique_R_solution "Jusqu’à 4K"^^xsd:string .
+:brand-microsoft-xbox-one-x-1tb-4 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-microsoft-xbox-one-s-1tb-5 :nom "Microsoft Xbox One S 1TB"^^xsd:string .
+:brand-microsoft-xbox-one-s-1tb-5 :aPrix "67200"^^xsd:decimal .
+:brand-microsoft-xbox-one-s-1tb-5 :aStock "34"^^xsd:integer .
+:brand-microsoft-xbox-one-s-1tb-5 :aNote "3.8"^^xsd:decimal .
+:brand-microsoft-xbox-one-s-1tb-5 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-microsoft-xbox-one-s-1tb-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-microsoft-xbox-one-s-1tb-5 :caracteristique_R_solution "Jusqu’à 4K"^^xsd:string .
+:brand-microsoft-xbox-one-s-1tb-5 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-nintendo-nintendo-switch-oled-model-1 :nom "Nintendo Nintendo Switch OLED Model"^^xsd:string .
+:brand-nintendo-nintendo-switch-oled-model-1 :aPrix "33000"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-oled-model-1 :aStock "41"^^xsd:integer .
+:brand-nintendo-nintendo-switch-oled-model-1 :aNote "4.5"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-oled-model-1 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-nintendo-nintendo-switch-oled-model-1 :caracteristique_Stockage "256 GB"^^xsd:string .
+:brand-nintendo-nintendo-switch-oled-model-1 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-nintendo-nintendo-switch-oled-model-1 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-2 :nom "Nintendo Nintendo Switch Lite"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-2 :aPrix "40800"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-lite-2 :aStock "5"^^xsd:integer .
+:brand-nintendo-nintendo-switch-lite-2 :aNote "3.7"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-lite-2 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-2 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-2 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-2 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-nintendo-nintendo-switch-2019-3 :nom "Nintendo Nintendo Switch (2019)"^^xsd:string .
+:brand-nintendo-nintendo-switch-2019-3 :aPrix "49200"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-2019-3 :aStock "1"^^xsd:integer .
+:brand-nintendo-nintendo-switch-2019-3 :aNote "4.4"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-2019-3 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-nintendo-nintendo-switch-2019-3 :caracteristique_Stockage "512 GB"^^xsd:string .
+:brand-nintendo-nintendo-switch-2019-3 :caracteristique_R_solution "Jusqu’à 1440p"^^xsd:string .
+:brand-nintendo-nintendo-switch-2019-3 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-nintendo-nintendo-switch-2-4 :nom "Nintendo Nintendo Switch 2"^^xsd:string .
+:brand-nintendo-nintendo-switch-2-4 :aPrix "57600"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-2-4 :aStock "19"^^xsd:integer .
+:brand-nintendo-nintendo-switch-2-4 :aNote "3.6"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-2-4 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-nintendo-nintendo-switch-2-4 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-nintendo-nintendo-switch-2-4 :caracteristique_R_solution "Jusqu’à 4K"^^xsd:string .
+:brand-nintendo-nintendo-switch-2-4 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :nom "Nintendo Nintendo Switch Lite Hyrule Edition"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :aPrix "67200"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :aStock "26"^^xsd:integer .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :aNote "4.3"^^xsd:decimal .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :caracteristique_Type "Console / système de jeu"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :caracteristique_Stockage "1 TB"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :caracteristique_R_solution "Jusqu’à 4K"^^xsd:string .
+:brand-nintendo-nintendo-switch-lite-hyrule-edition-5 :caracteristique_R_seau "Wi-Fi"^^xsd:string .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :nom "Samsung S90C 55-inch OLED 4K Smart TV"^^xsd:string .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :aPrix "55000"^^xsd:decimal .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :aStock "33"^^xsd:integer .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :aNote "3.5"^^xsd:decimal .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :caracteristique__cran "43″"^^xsd:string .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-samsung-s90c-55-inch-oled-4k-smart-tv-1 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :nom "Samsung S95C 65-inch OLED 4K Smart TV"^^xsd:string .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :aPrix "68000"^^xsd:decimal .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :aStock "40"^^xsd:integer .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :aNote "4.2"^^xsd:decimal .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :caracteristique__cran "50″"^^xsd:string .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-samsung-s95c-65-inch-oled-4k-smart-tv-2 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :nom "Samsung S90D 55-inch OLED 4K Smart TV"^^xsd:string .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :aPrix "82000"^^xsd:decimal .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :aStock "47"^^xsd:integer .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :aNote "4.9"^^xsd:decimal .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :caracteristique__cran "55″"^^xsd:string .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-samsung-s90d-55-inch-oled-4k-smart-tv-3 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :nom "Samsung QN90C 65-inch Neo QLED 4K Smart TV"^^xsd:string .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :aPrix "96000"^^xsd:decimal .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :aStock "11"^^xsd:integer .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :aNote "4.1"^^xsd:decimal .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :caracteristique__cran "55″"^^xsd:string .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :caracteristique_Technologie "QLED / Mini LED selon modèle"^^xsd:string .
+:brand-samsung-qn90c-65-inch-neo-qled-4k-smart-tv-4 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :nom "Samsung QN85D 55-inch Neo QLED 4K Smart TV"^^xsd:string .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :aPrix "112000"^^xsd:decimal .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :aStock "18"^^xsd:integer .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :aNote "4.8"^^xsd:decimal .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :caracteristique__cran "65″"^^xsd:string .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :caracteristique_Technologie "QLED / Mini LED selon modèle"^^xsd:string .
+:brand-samsung-qn85d-55-inch-neo-qled-4k-smart-tv-5 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :nom "LG OLED C3 55-inch 4K Smart TV"^^xsd:string .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :aPrix "55000"^^xsd:decimal .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :aStock "25"^^xsd:integer .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :aNote "4"^^xsd:decimal .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :caracteristique__cran "43″"^^xsd:string .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-lg-oled-c3-55-inch-4k-smart-tv-1 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :nom "LG OLED C4 65-inch 4K Smart TV"^^xsd:string .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :aPrix "68000"^^xsd:decimal .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :aStock "32"^^xsd:integer .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :aNote "4.7"^^xsd:decimal .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :caracteristique__cran "50″"^^xsd:string .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-lg-oled-c4-65-inch-4k-smart-tv-2 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :nom "LG OLED G3 55-inch 4K Smart TV"^^xsd:string .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :aPrix "82000"^^xsd:decimal .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :aStock "39"^^xsd:integer .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :aNote "3.9"^^xsd:decimal .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :caracteristique__cran "55″"^^xsd:string .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-lg-oled-g3-55-inch-4k-smart-tv-3 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :nom "LG OLED G4 65-inch 4K Smart TV"^^xsd:string .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :aPrix "96000"^^xsd:decimal .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :aStock "46"^^xsd:integer .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :aNote "4.6"^^xsd:decimal .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :caracteristique__cran "55″"^^xsd:string .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-lg-oled-g4-65-inch-4k-smart-tv-4 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :nom "LG QNED85 55-inch 4K Smart TV"^^xsd:string .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :aPrix "112000"^^xsd:decimal .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :aStock "10"^^xsd:integer .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :aNote "3.8"^^xsd:decimal .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :caracteristique__cran "65″"^^xsd:string .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :caracteristique_Technologie "LED"^^xsd:string .
+:brand-lg-qned85-55-inch-4k-smart-tv-5 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :nom "Sony BRAVIA XR A80L 55-inch OLED 4K TV"^^xsd:string .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :aPrix "55000"^^xsd:decimal .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :aStock "17"^^xsd:integer .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :aNote "4.5"^^xsd:decimal .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :caracteristique__cran "43″"^^xsd:string .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-sony-bravia-xr-a80l-55-inch-oled-4k-tv-1 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :nom "Sony BRAVIA XR A95L 65-inch QD-OLED 4K TV"^^xsd:string .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :aPrix "68000"^^xsd:decimal .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :aStock "24"^^xsd:integer .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :aNote "3.7"^^xsd:decimal .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :caracteristique__cran "50″"^^xsd:string .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-sony-bravia-xr-a95l-65-inch-qd-oled-4k-tv-2 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :nom "Sony BRAVIA 8 55-inch OLED 4K TV"^^xsd:string .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :aPrix "82000"^^xsd:decimal .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :aStock "31"^^xsd:integer .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :aNote "4.4"^^xsd:decimal .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :caracteristique__cran "55″"^^xsd:string .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :caracteristique_Technologie "OLED"^^xsd:string .
+:brand-sony-bravia-8-55-inch-oled-4k-tv-3 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :nom "Sony BRAVIA 7 65-inch Mini LED 4K TV"^^xsd:string .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :aPrix "96000"^^xsd:decimal .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :aStock "38"^^xsd:integer .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :aNote "3.6"^^xsd:decimal .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :caracteristique__cran "55″"^^xsd:string .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :caracteristique_Technologie "QLED / Mini LED selon modèle"^^xsd:string .
+:brand-sony-bravia-7-65-inch-mini-led-4k-tv-4 :caracteristique_SmartTV "Oui"^^xsd:string .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :nom "Sony X90L 65-inch Full Array LED 4K TV"^^xsd:string .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :aPrix "112000"^^xsd:decimal .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :aStock "45"^^xsd:integer .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :aNote "4.3"^^xsd:decimal .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :caracteristique__cran "65″"^^xsd:string .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :caracteristique_R_solution "4K UHD"^^xsd:string .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :caracteristique_Technologie "LED"^^xsd:string .
+:brand-sony-x90l-65-inch-full-array-led-4k-tv-5 :caracteristique_SmartTV "Oui"^^xsd:string .
+:customer-001 :nom "Nadia Benali"^^xsd:string .
+:customer-002 :nom "Yacine Haddad"^^xsd:string .
+:customer-003 :nom "Lina Mansouri"^^xsd:string .
+:customer-004 :nom "Sofiane Kaci"^^xsd:string .
+:customer-005 :nom "Meriem Boudiaf"^^xsd:string .
+:customer-006 :nom "Amine Rahmani"^^xsd:string .
+:mobile-category-discount :nom "Semaine mobile"^^xsd:string .
+:mobile-category-discount :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:mobile-category-discount :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:mobile-category-discount :aValeurPromotion "5"^^xsd:decimal .
+:mobile-category-discount :aPourcentage "5"^^xsd:decimal .
+:samsung-brand-discount :nom "Sélection Samsung"^^xsd:string .
+:samsung-brand-discount :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:samsung-brand-discount :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:samsung-brand-discount :aValeurPromotion "5"^^xsd:decimal .
+:samsung-brand-discount :aPourcentage "5"^^xsd:decimal .
+:pc-percent-1 :nom "Offre informatique"^^xsd:string .
+:pc-percent-1 :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:pc-percent-1 :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:pc-percent-1 :aValeurPromotion "8"^^xsd:decimal .
+:pc-percent-1 :aPourcentage "8"^^xsd:decimal .
+:flash-sale-1 :nom "Vente flash NOVA"^^xsd:string .
+:flash-sale-1 :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:flash-sale-1 :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:flash-sale-1 :aValeurPromotion "12"^^xsd:decimal .
+:flash-sale-1 :aPourcentage "12"^^xsd:decimal .
+:student-perk :nom "Tarif étudiant"^^xsd:string .
+:student-perk :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:student-perk :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:student-perk :aValeurPromotion "7"^^xsd:decimal .
+:student-perk :aPourcentage "7"^^xsd:decimal .
+:audience-etudiant :nom "Clients etudiant"^^xsd:string .
+:premium-perk :nom "Avantage Premium"^^xsd:string .
+:premium-perk :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:premium-perk :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:premium-perk :aValeurPromotion "5"^^xsd:decimal .
+:premium-perk :aPourcentage "5"^^xsd:decimal .
+:audience-premium :nom "Clients premium"^^xsd:string .
+:nova10 :nom "Code NOVA10"^^xsd:string .
+:nova10 :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:nova10 :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:nova10 :aValeurPromotion "10"^^xsd:decimal .
+:nova10 :aCode "NOVA10"^^xsd:string .
+:free-shipping :nom "Livraison offerte"^^xsd:string .
+:free-shipping :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:free-shipping :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:free-shipping :aValeurPromotion "20000"^^xsd:decimal .
+:pc-ecouteurs-pack :nom "Pack PC + écouteurs"^^xsd:string .
+:pc-ecouteurs-pack :aDateDebut "2025-01-01T00:00:00+01:00"^^xsd:dateTime .
+:pc-ecouteurs-pack :aDateFin "2027-12-31T23:59:59+01:00"^^xsd:dateTime .
+:pc-ecouteurs-pack :aValeurPromotion "65400"^^xsd:decimal .
+
+# Assertion volontairement incohérente : un individu est Smartphone et Console.
+:test-smartphone-console a owl:NamedIndividual, :Smartphone, :Console .

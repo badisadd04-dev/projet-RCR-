@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-labelledby="title description">
+<title id="title">PC portables</title>
+<desc id="description">Illustration vectorielle NOVA pour PC portables; visuel indicatif, pas une photographie.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11172e"/><stop offset="1" stop-color="#22203d"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc45c"/><stop offset="1" stop-color="#ff718b"/></linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f8f8ff"/><stop offset="1" stop-color="#aeb6d0"/></linearGradient>
+</defs>
+<rect width="480" height="340" rx="28" fill="url(#background)"/>
+<circle cx="372" cy="84" r="94" fill="#ffc45c" opacity=".13"/>
+<circle cx="94" cy="266" r="110" fill="#ff718b" opacity=".1"/>
+<path d="M52 274h376" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<g fill="url(#body)" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="145" y="58" width="190" height="132" rx="12"/><rect x="158" y="71" width="164" height="104" rx="5" fill="url(#screen)"/><path d="M125 198h230l-17 18H142z"/>
+</g>
+<rect x="52" y="286" width="376" height="2" rx="1" fill="#fff" opacity=".14"/>
+<text x="54" y="310" fill="#ffc45c" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">NOVA</text>
+<text x="54" y="330" fill="#f3f4ff" font-family="Arial,sans-serif" font-size="13">PC portables</text>
+</svg>
